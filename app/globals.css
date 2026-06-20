@@ -120,3 +120,23 @@ img {
   background: #eab308;
 
 }
+
+.input-style {
+  width:100%;
+  background:rgba(0,0,0,.4);
+  border:1px solid rgba(212,175,55,.2);
+  border-radius:1rem;
+  padding:1rem 1.5rem;
+  color:white;
+  outline:none;
+  transition:.3s;
+}
+
+.input-style::placeholder {
+  color:#737373;
+}
+
+.input-style:focus {
+  border-color:#d4af37;
+  box-shadow:0 0 25px rgba(212,175,55,.15);
+}

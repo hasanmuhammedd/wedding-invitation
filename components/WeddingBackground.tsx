@@ -6,7 +6,34 @@ import { motion } from "framer-motion";
 export default function WeddingBackground() {
 
 
-  const particles = Array.from({ length: 25 });
+  const particles = [
+    {x:5,y:15},
+    {x:12,y:70},
+    {x:20,y:40},
+    {x:28,y:85},
+    {x:35,y:25},
+    {x:42,y:60},
+    {x:50,y:10},
+    {x:58,y:75},
+    {x:65,y:35},
+    {x:72,y:90},
+    {x:80,y:20},
+    {x:88,y:65},
+    {x:95,y:45},
+    {x:18,y:90},
+    {x:55,y:50},
+    {x:75,y:55},
+    {x:30,y:10},
+    {x:90,y:15},
+    {x:45,y:85},
+    {x:8,y:50},
+    {x:60,y:25},
+    {x:82,y:80},
+    {x:25,y:55},
+    {x:68,y:10},
+    {x:38,y:70}
+  ];
+
 
 
   return (
@@ -14,7 +41,7 @@ export default function WeddingBackground() {
     <>
 
 
-      {/* Base Background */}
+      {/* BLACK BASE */}
 
       <div
         className="
@@ -28,19 +55,31 @@ export default function WeddingBackground() {
 
 
 
-      {/* Golden Center Glow */}
+      {/* CENTER GOLD LIGHT */}
 
       <motion.div
 
         animate={{
-          scale:[1,1.2,1],
-          opacity:[0.2,0.45,0.2]
+          scale:[
+            1,
+            1.3,
+            1
+          ],
+
+          opacity:[
+            .15,
+            .35,
+            .15
+          ]
         }}
 
+
         transition={{
-          duration:8,
-          repeat:Infinity
+          duration:12,
+          repeat:Infinity,
+          ease:"easeInOut"
         }}
+
 
         className="
           absolute
@@ -52,7 +91,7 @@ export default function WeddingBackground() {
           h-[900px]
           rounded-full
           bg-[#d4af37]/20
-          blur-[180px]
+          blur-[240px]
         "
 
       />
@@ -63,15 +102,26 @@ export default function WeddingBackground() {
 
 
 
-      {/* Gold Light Rays */}
+      {/* MOVING LIGHT RAYS */}
 
-      <div
+      <motion.div
+
+        animate={{
+          rotate:360
+        }}
+
+        transition={{
+          duration:60,
+          repeat:Infinity,
+          ease:"linear"
+        }}
+
 
         className="
           absolute
           inset-0
-          opacity-20
-          bg-[linear-gradient(120deg,transparent_30%,#d4af37_50%,transparent_70%)]
+          opacity-[0.08]
+          bg-[conic-gradient(from_0deg,transparent,#d4af37,transparent)]
           blur-3xl
         "
 
@@ -83,50 +133,42 @@ export default function WeddingBackground() {
 
 
 
-      {/* Vignette */}
+      {/* GOLD PARTICLES */}
 
-      <div
-
-        className="
-          absolute
-          inset-0
-          bg-[radial-gradient(circle,transparent_20%,#000_80%)]
-        "
-
-      />
-
-
-
-
-
-
-
-      {/* Floating Gold Dust */}
 
       {
-        particles.map((_,i)=>(
+        particles.map((p,i)=>(
 
 
           <motion.span
 
+
             key={i}
+
 
 
             animate={{
 
               y:[
                 0,
-                -40,
+                -80,
                 0
               ],
 
               opacity:[
                 0,
-                1,
+                .9,
                 0
+              ],
+
+              scale:[
+                .5,
+                1.3,
+                .5
               ]
 
             }}
+
 
 
             transition={{
@@ -134,10 +176,15 @@ export default function WeddingBackground() {
               duration:
                 4 + (i % 4),
 
-              repeat:Infinity,
 
               delay:
-                i * .15
+                i * .15,
+
+
+              repeat:Infinity,
+
+
+              ease:"easeInOut"
 
             }}
 
@@ -145,25 +192,23 @@ export default function WeddingBackground() {
 
             className="
               absolute
-              w-1
-              h-1
+              w-[3px]
+              h-[3px]
               rounded-full
               bg-[#d4af37]
-              shadow-[0_0_15px_rgba(212,175,55,.8)]
+              shadow-[0_0_25px_#d4af37]
             "
 
 
 
             style={{
 
-              left:
-                `${(i * 37) % 100}%`,
-
-
-              top:
-                `${(i * 23) % 100}%`
+              left:`${p.x}%`,
+              top:`${p.y}%`
 
             }}
+
+
 
           />
 
@@ -178,7 +223,26 @@ export default function WeddingBackground() {
 
 
 
-      {/* Golden Frame */}
+      {/* DARK VIGNETTE */}
+
+      <div
+
+        className="
+          absolute
+          inset-0
+          bg-[radial-gradient(circle,transparent_25%,black_90%)]
+        "
+
+      />
+
+
+
+
+
+
+
+
+      {/* GOLD FRAME */}
 
       <div
 
@@ -189,9 +253,11 @@ export default function WeddingBackground() {
           rounded-[50px]
           border
           border-[#d4af37]/20
+          pointer-events-none
         "
 
       />
+
 
 
 

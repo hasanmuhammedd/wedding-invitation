@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useMusic } from "./MusicProvider";
 
 
 export default function Envelope({
@@ -11,31 +12,52 @@ export default function Envelope({
 }) {
 
 
-  const [open, setOpen] = useState(false);
-  const [opening, setOpening] = useState(false);
+  const [open,setOpen] = useState(false);
+  const [opening,setOpening] = useState(false);
+
+
+  const { playMusic } = useMusic();
+
 
 
 
   const handleOpen = () => {
 
-    if (opening) return;
+
+    if(opening) return;
+
 
     setOpening(true);
+
     setOpen(true);
 
 
-    setTimeout(() => {
+
+    // PLAY MUSIC AFTER USER CLICK
+    playMusic();
+
+
+
+
+    setTimeout(()=>{
+
       onOpen();
-    }, 2200);
+
+    },2200);
+
 
   };
+
+
 
 
 
   return (
 
     <section
+
       onClick={!open ? handleOpen : undefined}
+
       className="
         min-h-screen
         bg-black
@@ -45,32 +67,44 @@ export default function Envelope({
         overflow-hidden
         cursor-pointer
       "
+
     >
 
 
+
+
+
       <motion.div
+
 
         initial={{
           opacity:0,
           scale:.85
         }}
 
+
         animate={{
           opacity:1,
           scale:1
         }}
 
+
         transition={{
           duration:1
         }}
 
+
         className="relative"
+
 
       >
 
 
 
+
+
         <div
+
           className="
             relative
             w-[380px]
@@ -83,13 +117,17 @@ export default function Envelope({
             to-[#6b4f0a]
             shadow-[0_40px_100px_rgba(212,175,55,.25)]
           "
+
         >
+
+
 
 
 
           {/* LETTER */}
 
           <motion.div
+
 
             animate={
 
@@ -110,6 +148,7 @@ export default function Envelope({
               }
 
             }
+
 
 
             transition={
@@ -133,6 +172,7 @@ export default function Envelope({
             }
 
 
+
             className="
               absolute
               bottom-0
@@ -149,7 +189,9 @@ export default function Envelope({
               justify-center
             "
 
+
           >
+
 
 
             <div className="text-center">
@@ -180,6 +222,7 @@ export default function Envelope({
 
 
 
+
               <p
                 className="
                   text-3xl
@@ -189,6 +232,7 @@ export default function Envelope({
               >
                 &
               </p>
+
 
 
 
@@ -204,6 +248,7 @@ export default function Envelope({
 
 
 
+
               <p
                 className="
                   mt-4
@@ -215,11 +260,13 @@ export default function Envelope({
               </p>
 
 
-
             </div>
 
 
           </motion.div>
+
+
+
 
 
 
@@ -239,9 +286,14 @@ export default function Envelope({
 
 
 
+
+
+
+
           {/* LEFT */}
 
           <div
+
             className="
               absolute
               left-0
@@ -252,9 +304,12 @@ export default function Envelope({
               z-30
             "
 
+
             style={{
+
               clipPath:
               "polygon(0 0,100% 50%,0 100%)"
+
             }}
 
           />
@@ -263,9 +318,14 @@ export default function Envelope({
 
 
 
+
+
+
+
           {/* RIGHT */}
 
           <div
+
             className="
               absolute
               right-0
@@ -276,9 +336,12 @@ export default function Envelope({
               z-30
             "
 
+
             style={{
+
               clipPath:
               "polygon(100% 0,0 50%,100% 100%)"
+
             }}
 
           />
@@ -287,9 +350,14 @@ export default function Envelope({
 
 
 
+
+
+
+
           {/* FRONT */}
 
           <div
+
             className="
               absolute
               bottom-0
@@ -299,9 +367,12 @@ export default function Envelope({
               z-40
             "
 
+
             style={{
+
               clipPath:
               "polygon(0 100%,50% 40%,100% 100%)"
+
             }}
 
           />
@@ -310,9 +381,16 @@ export default function Envelope({
 
 
 
+
+
+
+
+
+
           {/* TOP FLAP */}
 
           <motion.div
+
 
             animate={
 
@@ -333,16 +411,23 @@ export default function Envelope({
             }
 
 
+
             transition={{
+
               duration:1,
               ease:"easeInOut"
+
             }}
+
 
 
             style={{
+
               transformOrigin:"top",
               transformStyle:"preserve-3d"
+
             }}
+
 
 
             className="
@@ -354,7 +439,9 @@ export default function Envelope({
               z-50
             "
 
+
           >
+
 
 
             <div
@@ -367,15 +454,20 @@ export default function Envelope({
                 to-[#b8860b]
               "
 
+
               style={{
+
                 clipPath:
                 "polygon(0 0,100% 0,50% 100%)"
+
               }}
+
 
             />
 
 
           </motion.div>
+
 
 
 
@@ -385,22 +477,34 @@ export default function Envelope({
 
 
 
+
+
+
         {!open && (
+
 
           <motion.p
 
+
             animate={{
+
               opacity:[
                 .4,
                 1,
                 .4
               ]
+
             }}
 
+
+
             transition={{
+
               duration:2,
               repeat:Infinity
+
             }}
+
 
 
             className="
@@ -410,17 +514,22 @@ export default function Envelope({
               tracking-[.5em]
               text-sm
             "
+
+
           >
 
             OPEN INVITATION
 
+
           </motion.p>
+
 
         )}
 
 
 
       </motion.div>
+
 
 
     </section>

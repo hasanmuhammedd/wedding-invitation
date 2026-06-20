@@ -18,7 +18,7 @@ export default function EventDetails() {
     {
       icon:"◷",
       title:"Time",
-      value:"7:00 PM"
+      value:"7:30 PM"
     },
 
     {
@@ -34,6 +34,7 @@ export default function EventDetails() {
   return (
 
     <section
+
       className="
         relative
         min-h-screen
@@ -46,7 +47,9 @@ export default function EventDetails() {
         py-32
         overflow-hidden
       "
+
     >
+
 
 
       <WeddingBackground />
@@ -54,7 +57,11 @@ export default function EventDetails() {
 
 
 
+
+      {/* CONTENT */}
+
       <div
+
         className="
           relative
           z-10
@@ -62,7 +69,10 @@ export default function EventDetails() {
           w-full
           text-center
         "
+
       >
+
+
 
 
 
@@ -92,13 +102,15 @@ export default function EventDetails() {
 
 
           <p
+
             className="
               uppercase
-              tracking-[0.6em]
+              tracking-[.7em]
               text-xs
               text-[#d4af37]
               mb-6
             "
+
           >
 
             Together With Their Families
@@ -110,14 +122,17 @@ export default function EventDetails() {
 
 
 
+
           <h2
+
             className="
               text-5xl
               md:text-7xl
               font-serif
               text-[#d4af37]
-              drop-shadow-[0_0_25px_rgba(212,175,55,.3)]
+              drop-shadow-[0_0_30px_rgba(212,175,55,.35)]
             "
+
           >
 
             Wedding Details
@@ -130,12 +145,13 @@ export default function EventDetails() {
 
 
 
+
           <div
 
             className="
               flex
-              items-center
               justify-center
+              items-center
               gap-5
               mt-10
               mb-20
@@ -143,38 +159,28 @@ export default function EventDetails() {
 
           >
 
-
-            <span
-              className="
-                w-24
-                h-px
-                bg-[#d4af37]/50
-              "
-            />
+            <span className="
+              w-24
+              h-px
+              bg-[#d4af37]/50
+            "/>
 
 
-
-            <span
-              className="
-                text-[#d4af37]
-                text-2xl
-              "
-            >
+            <span className="
+              text-[#d4af37]
+              text-2xl
+            ">
 
               ✧
 
             </span>
 
 
-
-
-            <span
-              className="
-                w-24
-                h-px
-                bg-[#d4af37]/50
-              "
-            />
+            <span className="
+              w-24
+              h-px
+              bg-[#d4af37]/50
+            "/>
 
 
           </div>
@@ -204,198 +210,278 @@ export default function EventDetails() {
 
 
 
-
-          {details.map((item,index)=>(
-
-
-
-            <motion.div
-
-
-              key={item.title}
+          {
+            details.map((item,index)=>(
 
 
 
-              initial={{
+              <motion.div
 
-                opacity:0,
-                y:50
 
-              }}
+                key={item.title}
 
 
 
-              whileInView={{
+                initial={{
 
-                opacity:1,
-                y:0
+                  opacity:0,
+                  y:60
 
-              }}
-
-
-
-              viewport={{
-
-                once:true
-
-              }}
+                }}
 
 
 
-              transition={{
+                whileInView={{
 
-                duration:.8,
-                delay:index*.2
+                  opacity:1,
+                  y:0
 
-              }}
-
-
-
-
-              whileHover={{
-
-                y:-10
-
-              }}
+                }}
 
 
 
-              className="
-                group
-                relative
-                p-10
-                rounded-[35px]
-                bg-white/5
-                backdrop-blur-xl
-                border
-                border-[#d4af37]/30
-                overflow-hidden
-                shadow-[0_0_50px_rgba(212,175,55,.12)]
-              "
+                viewport={{
 
-            >
+                  once:true
+
+                }}
 
 
 
+                transition={{
 
-              <div
+                  duration:.8,
+                  delay:index*.2
+
+                }}
+
+
+
+                whileHover={{
+
+                  y:-12,
+                  scale:1.03
+
+                }}
+
+
 
                 className="
-                  absolute
-                  inset-3
-                  rounded-[28px]
+
+                  group
+
+                  relative
+
+                  p-10
+
+                  rounded-[40px]
+
+                  bg-white/5
+
+                  backdrop-blur-xl
+
                   border
-                  border-[#d4af37]/10
+
+                  border-[#d4af37]/30
+
+                  overflow-hidden
+
+                  shadow-[0_0_70px_rgba(212,175,55,.15)]
+
                 "
 
-              />
-
-
-
-
-
-              <div
-
-                className="
-                  absolute
-                  inset-0
-                  bg-gradient-to-b
-                  from-[#d4af37]/10
-                  to-transparent
-                  opacity-0
-                  group-hover:opacity-100
-                  transition
-                "
-
-              />
-
-
-
-
-
-
-
-              <div
-
-                className="
-                  relative
-                  w-20
-                  h-20
-                  mx-auto
-                  mb-8
-                  rounded-full
-                  border
-                  border-[#d4af37]
-                  flex
-                  items-center
-                  justify-center
-                  text-[#d4af37]
-                  text-3xl
-                  font-serif
-                "
 
               >
 
-                {item.icon}
-
-
-              </div>
 
 
 
 
+                {/* GOLD LIGHT */}
+
+                <motion.div
+
+                  animate={{
+                    x:["-100%","100%"]
+                  }}
+
+                  transition={{
+
+                    duration:5,
+                    repeat:Infinity,
+                    delay:index
+
+                  }}
 
 
+                  className="
+                    absolute
+                    top-0
+                    left-0
+                    w-full
+                    h-full
+                    bg-gradient-to-r
+                    from-transparent
+                    via-[#d4af37]/10
+                    to-transparent
+                  "
 
-              <h3
-
-                className="
-                  relative
-                  text-2xl
-                  font-serif
-                  text-[#d4af37]
-                  mb-5
-                "
-
-              >
-
-                {item.title}
-
-
-              </h3>
-
-
-
-
-
-
-
-              <p
-
-                className="
-                  relative
-                  text-neutral-300
-                  tracking-wide
-                "
-
-              >
-
-                {item.value}
-
-
-              </p>
+                />
 
 
 
 
 
 
-            </motion.div>
+
+
+
+                {/* INNER BORDER */}
+
+                <div
+
+                  className="
+                    absolute
+                    inset-3
+                    rounded-[32px]
+                    border
+                    border-[#d4af37]/10
+                  "
+
+                />
 
 
 
 
-          ))}
+
+
+
+
+
+                {/* ICON */}
+
+                <motion.div
+
+
+                  animate={{
+
+                    rotate:360
+
+                  }}
+
+
+                  transition={{
+
+                    duration:25,
+                    repeat:Infinity,
+                    ease:"linear"
+
+                  }}
+
+
+                  className="
+                    relative
+                    w-24
+                    h-24
+                    mx-auto
+                    mb-8
+                    rounded-full
+                    border
+                    border-[#d4af37]/60
+                    flex
+                    items-center
+                    justify-center
+                  "
+
+
+                >
+
+
+
+                  <div
+
+                    className="
+                      w-20
+                      h-20
+                      rounded-full
+                      border
+                      border-[#d4af37]
+                      flex
+                      items-center
+                      justify-center
+                      text-[#d4af37]
+                      text-3xl
+                      font-serif
+                    "
+
+                  >
+
+                    {item.icon}
+
+                  </div>
+
+
+
+                </motion.div>
+
+
+
+
+
+
+
+
+
+                <h3
+
+                  className="
+                    relative
+                    text-2xl
+                    font-serif
+                    text-[#d4af37]
+                    mb-5
+                  "
+
+                >
+
+                  {item.title}
+
+
+                </h3>
+
+
+
+
+
+
+
+
+                <p
+
+                  className="
+                    relative
+                    text-neutral-300
+                    tracking-wide
+                  "
+
+                >
+
+                  {item.value}
+
+
+                </p>
+
+
+
+
+
+              </motion.div>
+
+
+
+            ))
+          }
+
 
 
 
@@ -407,6 +493,9 @@ export default function EventDetails() {
 
 
       </div>
+
+
+
 
 
 

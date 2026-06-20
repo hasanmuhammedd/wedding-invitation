@@ -1,69 +1,43 @@
 "use client";
 
 import { motion } from "framer-motion";
+import WeddingBackground from "./WeddingBackground";
 
 
-export default function Footer() {
+export default function RSVP() {
+
 
   return (
 
-    <footer
+    <section
+
       className="
         relative
+        min-h-screen
         bg-black
         text-white
-        py-20
+        py-32
         px-6
         overflow-hidden
-        border-t
-        border-yellow-500/20
       "
+
     >
 
 
 
+      <WeddingBackground />
+
+
+
+
+
       <div
-        className="
-          absolute
-          left-1/2
-          top-0
-          -translate-x-1/2
-          w-[500px]
-          h-[200px]
-          bg-yellow-500/10
-          blur-[100px]
-        "
-      />
-
-
-
-
-
-      <motion.div
-
-        initial={{
-          opacity:0,
-          y:30
-        }}
-
-        whileInView={{
-          opacity:1,
-          y:0
-        }}
-
-        viewport={{
-          once:true
-        }}
-
-        transition={{
-          duration:1
-        }}
 
         className="
           relative
-          max-w-4xl
+          z-10
+          max-w-xl
           mx-auto
-          text-center
         "
 
       >
@@ -71,129 +45,533 @@ export default function Footer() {
 
 
 
-        <div
+
+
+
+        <motion.div
+
+          initial={{
+            opacity:0,
+            y:30
+          }}
+
+          whileInView={{
+            opacity:1,
+            y:0
+          }}
+
+          viewport={{
+            once:true
+          }}
+
+          transition={{
+            duration:1
+          }}
+
           className="
-            flex
-            justify-center
-            items-center
-            gap-4
-            mb-8
+            text-center
+            mb-14
           "
+
         >
 
-          <span
-            className="
-              w-20
-              h-px
-              bg-yellow-700
-            "
-          />
 
 
-          <span
+          <p
+
             className="
-              text-yellow-400
-              text-xl
+              uppercase
+              tracking-[0.6em]
+              text-xs
+              text-[#d4af37]
+              mb-6
             "
+
           >
-            ✧
-          </span>
+
+            We Would Love To See You
+
+          </p>
 
 
-          <span
+
+
+
+
+          <h2
+
             className="
-              w-20
-              h-px
-              bg-yellow-700
+              text-5xl
+              md:text-7xl
+              font-serif
+              text-[#d4af37]
+              drop-shadow-[0_0_30px_rgba(212,175,55,.35)]
             "
+
+          >
+
+            RSVP
+
+          </h2>
+
+
+
+
+
+
+          <div
+
+            className="
+              flex
+              items-center
+              justify-center
+              gap-5
+              mt-10
+            "
+
+          >
+
+            <span className="
+              w-24
+              h-px
+              bg-[#d4af37]/50
+            "/>
+
+
+            <span className="
+              text-[#d4af37]
+              text-xl
+            ">
+
+              ✦
+
+            </span>
+
+
+            <span className="
+              w-24
+              h-px
+              bg-[#d4af37]/50
+            "/>
+
+
+          </div>
+
+
+
+        </motion.div>
+
+
+
+
+
+
+
+
+
+        <motion.form
+
+
+          action="https://formsubmit.co/hassaneltaher@icloud.com"
+
+          method="POST"
+
+
+
+          initial={{
+
+            opacity:0,
+            scale:.95
+
+          }}
+
+
+
+          whileInView={{
+
+            opacity:1,
+            scale:1
+
+          }}
+
+
+
+          viewport={{
+
+            once:true
+
+          }}
+
+
+
+          transition={{
+
+            duration:.8
+
+          }}
+
+
+
+          className="
+
+            relative
+
+            overflow-hidden
+
+            bg-white/5
+
+            backdrop-blur-xl
+
+            border
+
+            border-[#d4af37]/30
+
+            rounded-[40px]
+
+            p-8
+
+            md:p-10
+
+            space-y-6
+
+            shadow-[0_0_70px_rgba(212,175,55,.15)]
+
+          "
+
+
+        >
+
+
+
+
+
+
+
+          {/* GOLD LIGHT */}
+
+          <motion.div
+
+            animate={{
+
+              x:[
+                "-100%",
+                "100%"
+              ]
+
+            }}
+
+            transition={{
+
+              duration:5,
+              repeat:Infinity,
+              ease:"linear"
+
+            }}
+
+            className="
+              absolute
+              inset-0
+              bg-gradient-to-r
+              from-transparent
+              via-[#d4af37]/10
+              to-transparent
+              pointer-events-none
+            "
+
           />
 
 
-        </div>
+
+
+
+
+          <div
+
+            className="
+              absolute
+              inset-3
+              rounded-[30px]
+              border
+              border-[#d4af37]/10
+              pointer-events-none
+            "
+
+          />
 
 
 
 
 
 
-        <h2
-          className="
-            text-4xl
-            md:text-5xl
-            font-serif
-            text-yellow-400
-            tracking-wide
-          "
-        >
-          Hassan & Safa
-        </h2>
+
+
+          <input
+
+            type="hidden"
+
+            name="_captcha"
+
+            value="false"
+
+          />
 
 
 
+          <input
 
+            type="hidden"
 
-        <p
-          className="
-            mt-6
-            text-neutral-400
-            text-lg
-            font-serif
-          "
-        >
-          We can't wait to celebrate this special day with you
-        </p>
+            name="_subject"
+
+            value="Wedding RSVP - Hassan & Safa"
+
+          />
 
 
 
+          <input
 
+            type="hidden"
 
+            name="_template"
 
-        <div
-          className="
-            mt-10
-            mx-auto
-            w-24
-            h-24
-            rounded-full
-            border
-            border-yellow-500/30
-            flex
-            items-center
-            justify-center
-            text-yellow-400
-            text-3xl
-            shadow-[0_0_40px_rgba(234,179,8,.15)]
-          "
-        >
+            value="table"
 
-          ♡
-
-        </div>
+          />
 
 
 
 
 
 
-        <p
-          className="
-            mt-10
-            text-xs
-            uppercase
-            tracking-[0.4em]
-            text-neutral-500
-          "
-        >
-          © 2026 Wedding Invitation
-        </p>
+
+
+          <input
+
+            required
+
+            name="name"
+
+            type="text"
+
+            placeholder="Full Name"
+
+
+            className="
+              w-full
+              relative
+              bg-black/40
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              text-white
+              placeholder:text-neutral-500
+              outline-none
+              focus:border-[#d4af37]
+              transition
+            "
+
+          />
 
 
 
-      </motion.div>
 
 
 
-    </footer>
+
+
+          <input
+
+            required
+
+            name="guests"
+
+            type="number"
+
+            min="1"
+
+            placeholder="Number of Guests"
+
+
+            className="
+              w-full
+              bg-black/40
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              text-white
+              placeholder:text-neutral-500
+              outline-none
+              focus:border-[#d4af37]
+              transition
+            "
+
+          />
+
+
+
+
+
+
+
+
+
+          <select
+
+            required
+
+            name="attendance"
+
+
+            className="
+              w-full
+              bg-black
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              text-neutral-300
+              outline-none
+              focus:border-[#d4af37]
+            "
+
+          >
+
+            <option value="">
+
+              Will you attend?
+
+            </option>
+
+
+            <option value="Yes">
+
+              Yes, I will attend
+
+            </option>
+
+
+            <option value="No">
+
+              Sorry, I can't come
+
+            </option>
+
+
+          </select>
+
+
+
+
+
+
+
+
+
+          <textarea
+
+            name="message"
+
+            placeholder="Message (optional)"
+
+
+            className="
+              w-full
+              h-32
+              bg-black/40
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              text-white
+              placeholder:text-neutral-500
+              outline-none
+              resize-none
+              focus:border-[#d4af37]
+            "
+
+          />
+
+
+
+
+
+
+
+
+
+          <motion.button
+
+
+            type="submit"
+
+
+
+            whileHover={{
+
+              scale:1.05
+
+            }}
+
+
+
+            whileTap={{
+
+              scale:.96
+
+            }}
+
+
+
+            className="
+              w-full
+              py-5
+              rounded-2xl
+              bg-gradient-to-r
+              from-[#8b6508]
+              via-[#d4af37]
+              to-[#f0d878]
+              text-black
+              font-semibold
+              tracking-wide
+              shadow-[0_15px_50px_rgba(212,175,55,.35)]
+            "
+
+
+          >
+
+            Confirm Attendance ✦
+
+
+          </motion.button>
+
+
+
+
+
+
+        </motion.form>
+
+
+
+
+
+
+      </div>
+
+
+
+
+
+
+    </section>
+
 
   );
 

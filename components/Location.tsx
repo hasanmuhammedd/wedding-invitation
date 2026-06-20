@@ -6,9 +6,11 @@ import WeddingBackground from "@/components/WeddingBackground";
 
 export default function Location() {
 
+
   return (
 
     <section
+
       className="
         relative
         min-h-screen
@@ -21,14 +23,19 @@ export default function Location() {
         px-6
         overflow-hidden
       "
+
     >
+
 
 
       <WeddingBackground />
 
 
 
+
+
       <div
+
         className="
           relative
           z-10
@@ -36,7 +43,11 @@ export default function Location() {
           w-full
           text-center
         "
+
       >
+
+
+
 
 
 
@@ -60,9 +71,10 @@ export default function Location() {
             duration:.8
           }}
 
+
           className="
             uppercase
-            tracking-[0.6em]
+            tracking-[.7em]
             text-xs
             text-[#d4af37]
             mb-6
@@ -73,6 +85,8 @@ export default function Location() {
           Join Us
 
         </motion.p>
+
+
 
 
 
@@ -99,12 +113,13 @@ export default function Location() {
             duration:1
           }}
 
+
           className="
             text-5xl
             md:text-7xl
             font-serif
             text-[#d4af37]
-            drop-shadow-[0_0_25px_rgba(212,175,55,.3)]
+            drop-shadow-[0_0_30px_rgba(212,175,55,.4)]
           "
 
         >
@@ -118,7 +133,11 @@ export default function Location() {
 
 
 
+
+
+
         <div
+
           className="
             flex
             items-center
@@ -126,39 +145,36 @@ export default function Location() {
             gap-5
             my-12
           "
+
         >
 
-          <span
-            className="
-              w-24
-              h-px
-              bg-[#d4af37]/50
-            "
-          />
+          <span className="
+            w-24
+            h-px
+            bg-[#d4af37]/50
+          "/>
 
 
-          <span
-            className="
-              text-[#d4af37]
-              text-2xl
-            "
-          >
+          <span className="
+            text-[#d4af37]
+            text-2xl
+          ">
 
             ✦
 
           </span>
 
 
+          <span className="
+            w-24
+            h-px
+            bg-[#d4af37]/50
+          "/>
 
-          <span
-            className="
-              w-24
-              h-px
-              bg-[#d4af37]/50
-            "
-          />
 
         </div>
+
+
 
 
 
@@ -191,61 +207,143 @@ export default function Location() {
 
 
 
+
+
+
+          {/* LOCATION CARD */}
+
           <div
+
             className="
               relative
-              rounded-[35px]
+              rounded-[40px]
               p-10
               bg-white/5
               backdrop-blur-xl
               border
               border-[#d4af37]/30
-              shadow-[0_0_60px_rgba(212,175,55,.15)]
+              shadow-[0_0_70px_rgba(212,175,55,.15)]
               overflow-hidden
             "
+
           >
 
 
 
-            <div
+
+            <motion.div
+
+              animate={{
+
+                x:[
+                  "-100%",
+                  "100%"
+                ]
+
+              }}
+
+
+              transition={{
+
+                duration:5,
+                repeat:Infinity,
+                ease:"linear"
+
+              }}
+
+
+
               className="
                 absolute
-                inset-3
-                rounded-[28px]
-                border
-                border-[#d4af37]/10
+                inset-0
+                bg-gradient-to-r
+                from-transparent
+                via-[#d4af37]/10
+                to-transparent
               "
+
             />
 
 
 
 
+
+
+
             <div
+
+              className="
+                absolute
+                inset-3
+                rounded-[32px]
+                border
+                border-[#d4af37]/10
+              "
+
+            />
+
+
+
+
+
+
+
+            <motion.div
+
+              animate={{
+
+                rotate:360
+
+              }}
+
+              transition={{
+
+                duration:25,
+                repeat:Infinity,
+                ease:"linear"
+
+              }}
+
+
               className="
                 relative
+                mx-auto
+                w-24
+                h-24
+                rounded-full
+                border
+                border-[#d4af37]
+                flex
+                items-center
+                justify-center
                 text-[#d4af37]
                 text-4xl
-                mb-5
               "
+
             >
 
-              ✦
+              ⌖
 
-            </div>
+            </motion.div>
+
+
+
 
 
 
 
 
             <h3
+
               className="
                 relative
+                mt-8
                 text-3xl
                 md:text-4xl
                 font-serif
                 text-white
-                mb-5
               "
+
             >
 
               فندق دار المشاة
@@ -256,19 +354,26 @@ export default function Location() {
 
 
 
+
+
             <p
+
               className="
                 relative
+                mt-5
                 text-neutral-300
                 leading-relaxed
               "
+
             >
 
               38H3+J52, Al Shahid Al Mokadem Ahmed Zaki
-              <br />
+              <br/>
               Heliopolis, Cairo
 
             </p>
+
+
 
 
 
@@ -280,33 +385,46 @@ export default function Location() {
 
 
 
+
+
+          {/* MAP */}
+
           <div
+
             className="
               relative
               mt-12
-              rounded-[35px]
+              h-[420px]
+              rounded-[40px]
               overflow-hidden
               border
               border-[#d4af37]/30
-              shadow-[0_0_60px_rgba(212,175,55,.2)]
-              h-[420px]
+              shadow-[0_0_70px_rgba(212,175,55,.2)]
               p-2
-              bg-black/40
+              bg-black/50
             "
+
           >
 
 
             <iframe
 
-              src="https://www.google.com/maps?q=30.0789,31.30243&output=embed"
+              src="
+              https://www.google.com/maps?q=30.0789,31.30243&output=embed
+              "
+
 
               className="
                 w-full
                 h-full
-                rounded-[30px]
+                rounded-[32px]
+                grayscale
+                contrast-125
               "
 
+
               loading="lazy"
+
 
             />
 
@@ -319,25 +437,41 @@ export default function Location() {
 
 
 
+
+
+          {/* BUTTON */}
+
+
           <motion.a
 
-            href="https://maps.google.com/?q=فندق+دار+المشاة+38H3+J52"
+
+            href="
+            https://maps.google.com/?q=فندق+دار+المشاة+38H3+J52
+            "
+
 
             target="_blank"
 
+
             whileHover={{
+
               scale:1.05
+
             }}
 
+
             whileTap={{
+
               scale:.95
+
             }}
+
 
 
             className="
               inline-flex
               items-center
-              gap-3
+              gap-4
               mt-12
               px-14
               py-5
@@ -348,16 +482,20 @@ export default function Location() {
               to-[#f0d878]
               text-black
               font-semibold
-              shadow-[0_10px_40px_rgba(212,175,55,.3)]
+              shadow-[0_15px_50px_rgba(212,175,55,.35)]
             "
 
           >
+
 
             ✦
 
             Open Location
 
+
           </motion.a>
+
+
 
 
 
@@ -366,10 +504,17 @@ export default function Location() {
 
 
 
+
+
+
       </div>
 
 
+
+
+
     </section>
+
 
   );
 

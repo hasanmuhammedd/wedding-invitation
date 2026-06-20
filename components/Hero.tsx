@@ -5,12 +5,41 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
 
-  const particles = Array.from({ length: 25 });
+
+  const particles = [
+    {x:5,y:20},
+    {x:15,y:70},
+    {x:25,y:40},
+    {x:35,y:85},
+    {x:45,y:25},
+    {x:55,y:60},
+    {x:65,y:15},
+    {x:75,y:80},
+    {x:85,y:35},
+    {x:95,y:65},
+    {x:20,y:90},
+    {x:40,y:55},
+    {x:60,y:90},
+    {x:80,y:55},
+    {x:10,y:45},
+    {x:70,y:25},
+    {x:30,y:15},
+    {x:90,y:20},
+    {x:50,y:75},
+    {x:12,y:85},
+    {x:88,y:85},
+    {x:35,y:60},
+    {x:65,y:50},
+    {x:75,y:10},
+    {x:45,y:95}
+  ];
+
 
 
   return (
 
     <section
+
       className="
         relative
         min-h-screen
@@ -22,10 +51,13 @@ export default function Hero() {
         px-6
         bg-black
       "
+
     >
 
 
-      {/* Base Background */}
+
+
+      {/* BASE */}
 
       <div
         className="
@@ -37,19 +69,40 @@ export default function Hero() {
 
 
 
-      {/* Golden Center Glow */}
+
+
+
+
+      {/* GOLD AURA */}
 
       <motion.div
 
         animate={{
-          scale:[1,1.2,1],
-          opacity:[0.2,0.45,0.2]
+
+          scale:[
+            1,
+            1.25,
+            1
+          ],
+
+          opacity:[
+            .15,
+            .4,
+            .15
+          ]
+
         }}
 
+
         transition={{
-          duration:8,
-          repeat:Infinity
+
+          duration:10,
+          repeat:Infinity,
+          ease:"easeInOut"
+
         }}
+
+
 
         className="
           absolute
@@ -57,11 +110,11 @@ export default function Hero() {
           left-1/2
           -translate-x-1/2
           -translate-y-1/2
-          w-[900px]
-          h-[900px]
+          w-[1000px]
+          h-[1000px]
           rounded-full
           bg-[#d4af37]/20
-          blur-[180px]
+          blur-[220px]
         "
 
       />
@@ -70,15 +123,27 @@ export default function Hero() {
 
 
 
-      {/* Gold Light Rays */}
 
-      <div
+
+      {/* MOVING LIGHT */}
+
+      <motion.div
+
+        animate={{
+          rotate:360
+        }}
+
+        transition={{
+          duration:70,
+          repeat:Infinity,
+          ease:"linear"
+        }}
 
         className="
           absolute
           inset-0
-          opacity-20
-          bg-[linear-gradient(120deg,transparent_30%,#d4af37_50%,transparent_70%)]
+          opacity-[0.08]
+          bg-[conic-gradient(from_0deg,transparent,#d4af37,transparent)]
           blur-3xl
         "
 
@@ -88,14 +153,16 @@ export default function Hero() {
 
 
 
-      {/* Vignette */}
+
+
+      {/* VIGNETTE */}
 
       <div
 
         className="
           absolute
           inset-0
-          bg-[radial-gradient(circle,transparent_20%,#000_80%)]
+          bg-[radial-gradient(circle,transparent_25%,black_85%)]
         "
 
       />
@@ -105,72 +172,91 @@ export default function Hero() {
 
 
 
-      {/* Floating Golden Dust */}
-
-      {particles.map((_,i)=>(
-
-        <motion.span
-
-          key={i}
-
-          animate={{
-
-            y:[
-              0,
-              -40,
-              0
-            ],
-
-            opacity:[
-              0,
-              1,
-              0
-            ]
-
-          }}
-
-          transition={{
-
-            duration:
-              4 + (i % 4),
-
-            repeat:Infinity,
-
-            delay:
-              i * .15
-
-          }}
 
 
-          className="
-            absolute
-            w-1
-            h-1
-            bg-[#d4af37]
-            rounded-full
-          "
+      {/* PARTICLES */}
+
+      {
+        particles.map((p,i)=>(
 
 
-          style={{
+          <motion.span
 
-            left:
-              `${(i * 37) % 100}%`,
+            key={i}
 
-            top:
-              `${(i * 23) % 100}%`
 
-          }}
+            animate={{
 
-        />
+              y:[
+                0,
+                -60,
+                0
+              ],
 
-      ))}
+              opacity:[
+                0,
+                1,
+                0
+              ],
+
+              scale:[
+                .5,
+                1.3,
+                .5
+              ]
+
+            }}
 
 
 
+            transition={{
+
+              duration:
+                4+(i%4),
+
+              repeat:Infinity,
+
+              delay:
+                i*.2
+
+            }}
 
 
 
-      {/* Frame */}
+            className="
+              absolute
+              w-[3px]
+              h-[3px]
+              rounded-full
+              bg-[#d4af37]
+              shadow-[0_0_25px_#d4af37]
+            "
+
+
+
+            style={{
+
+              left:`${p.x}%`,
+              top:`${p.y}%`
+
+            }}
+
+
+          />
+
+
+        ))
+      }
+
+
+
+
+
+
+
+
+
+      {/* FRAME */}
 
       <div
 
@@ -192,28 +278,37 @@ export default function Hero() {
 
 
 
-      {/* Content */}
+
+      {/* CONTENT */}
 
       <motion.div
 
 
         initial={{
+
           opacity:0,
-          y:60,
-          scale:.95
+          y:50,
+          scale:.96
+
         }}
 
 
         animate={{
+
           opacity:1,
           y:0,
           scale:1
+
         }}
+
 
 
         transition={{
+
           duration:1.5
+
         }}
+
 
 
         className="
@@ -227,7 +322,9 @@ export default function Hero() {
 
 
 
-        {/* Bismillah */}
+
+
+        {/* BISMILLAH */}
 
         <motion.h2
 
@@ -240,7 +337,7 @@ export default function Hero() {
           }}
 
           transition={{
-            delay:.3,
+            delay:.4,
             duration:1
           }}
 
@@ -269,46 +366,27 @@ export default function Hero() {
 
 
 
-        {/* Ornament */}
+
 
         <div
 
           className="
             flex
-            items-center
             justify-center
+            items-center
             gap-5
             my-8
           "
 
         >
 
-          <span
-            className="
-              w-24
-              h-px
-              bg-[#d4af37]/50
-            "
-          />
+          <span className="w-24 h-px bg-[#d4af37]/50"/>
 
-
-          <span
-            className="
-              text-[#d4af37]
-              text-xl
-            "
-          >
+          <span className="text-[#d4af37] text-xl">
             ✦
           </span>
 
-
-          <span
-            className="
-              w-24
-              h-px
-              bg-[#d4af37]/50
-            "
-          />
+          <span className="w-24 h-px bg-[#d4af37]/50"/>
 
         </div>
 
@@ -318,36 +396,22 @@ export default function Hero() {
 
 
 
-        <motion.p
 
-          initial={{
-            opacity:0,
-            letterSpacing:"0.2em"
-          }}
-
-          animate={{
-            opacity:1,
-            letterSpacing:"0.6em"
-          }}
-
-          transition={{
-            delay:.8,
-            duration:1
-          }}
-
+        <p
 
           className="
             uppercase
-            text-[#d4af37]
+            tracking-[.6em]
             text-xs
             md:text-sm
+            text-[#d4af37]
           "
 
         >
 
           Wedding Invitation
 
-        </motion.p>
+        </p>
 
 
 
@@ -355,93 +419,76 @@ export default function Hero() {
 
 
 
-
-        <h1
-
-          className="
-            mt-10
-            text-5xl
-            md:text-8xl
-            font-serif
-            text-white
-            drop-shadow-[0_0_35px_rgba(212,175,55,.25)]
-          "
-
-        >
-
-          Hassan Eltaher
-
-        </h1>
+        <div className="mt-10">
 
 
+          <h1
 
-
-
-
-
-        <div
-
-          className="
-            flex
-            justify-center
-            items-center
-            gap-6
-            my-6
-          "
-
-        >
-
-          <span
             className="
-              w-20
-              h-px
-              bg-[#d4af37]/50
-            "
-          />
-
-
-          <span
-            className="
-              text-[#d4af37]
-              text-6xl
+              text-5xl
+              md:text-8xl
               font-serif
+              text-white
             "
+
           >
-            &
-          </span>
+
+            Hassan Eltaher
+
+          </h1>
 
 
-          <span
+
+          <div
+
             className="
-              w-20
-              h-px
-              bg-[#d4af37]/50
+              flex
+              items-center
+              justify-center
+              gap-6
+              my-5
             "
-          />
+
+          >
+
+            <span className="w-20 h-px bg-[#d4af37]/50"/>
+
+
+            <span
+              className="
+                text-5xl
+                text-[#d4af37]
+                font-serif
+              "
+            >
+              &
+            </span>
+
+
+            <span className="w-20 h-px bg-[#d4af37]/50"/>
+
+          </div>
+
+
+
+
+          <h2
+
+            className="
+              text-5xl
+              md:text-8xl
+              font-serif
+              text-white
+            "
+
+          >
+
+            Safa Ehab
+
+          </h2>
+
 
         </div>
-
-
-
-
-
-
-
-        <h1
-
-          className="
-            text-5xl
-            md:text-8xl
-            font-serif
-            text-white
-            drop-shadow-[0_0_35px_rgba(212,175,55,.25)]
-          "
-
-        >
-
-          Safa Ehab
-
-        </h1>
 
 
 
@@ -466,11 +513,11 @@ export default function Hero() {
             delay:1.5
           }}
 
-          className="
-            mt-12
-          "
+
+          className="mt-12"
 
         >
+
 
           <p
 
@@ -505,8 +552,8 @@ export default function Hero() {
           </p>
 
 
-        </motion.div>
 
+        </motion.div>
 
 
 
