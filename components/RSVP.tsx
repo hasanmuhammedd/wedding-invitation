@@ -52,7 +52,7 @@ export default function RSVP() {
 
 
 
-      {/* GOLD DOTS */}
+      {/* GOLD PARTICLES */}
 
       {
         Array.from({length:25}).map((_,i)=>(
@@ -62,29 +62,14 @@ export default function RSVP() {
             key={i}
 
             animate={{
-
-              y:[
-                0,
-                -50,
-                0
-              ],
-
-              opacity:[
-                0,
-                1,
-                0
-              ]
-
+              y:[0,-50,0],
+              opacity:[0,1,0]
             }}
 
             transition={{
-
               duration:4+(i%3),
-
               repeat:Infinity,
-
               delay:i*.2
-
             }}
 
             className="
@@ -97,11 +82,8 @@ export default function RSVP() {
             "
 
             style={{
-
               left:`${(i*37)%100}%`,
-
               top:`${(i*23)%100}%`
-
             }}
 
           />
@@ -116,7 +98,6 @@ export default function RSVP() {
       {/* FRAME */}
 
       <div
-
         className="
           absolute
           inset-8
@@ -124,7 +105,6 @@ export default function RSVP() {
           border
           border-[#d4af37]/20
         "
-
       />
 
 
@@ -134,20 +114,20 @@ export default function RSVP() {
 
 
       <div
-
         className="
           relative
           z-10
           max-w-xl
           mx-auto
         "
-
       >
 
 
 
 
 
+
+        {/* TITLE */}
 
         <motion.div
 
@@ -178,7 +158,6 @@ export default function RSVP() {
 
 
           <p
-
             className="
               uppercase
               tracking-[0.6em]
@@ -186,7 +165,6 @@ export default function RSVP() {
               text-[#d4af37]
               mb-6
             "
-
           >
 
             We Would Love To See You
@@ -196,15 +174,14 @@ export default function RSVP() {
 
 
 
-          <h2
 
+          <h2
             className="
               text-5xl
               md:text-7xl
               font-serif
               text-[#d4af37]
             "
-
           >
 
             RSVP
@@ -214,8 +191,8 @@ export default function RSVP() {
 
 
 
-          <div
 
+          <div
             className="
               flex
               justify-center
@@ -223,30 +200,34 @@ export default function RSVP() {
               gap-5
               mt-10
             "
-
           >
 
-            <span className="
-              w-24
-              h-px
-              bg-[#d4af37]/50
-            "/>
+            <span
+              className="
+                w-24
+                h-px
+                bg-[#d4af37]/50
+              "
+            />
 
 
-            <span className="
-              text-[#d4af37]
-              text-xl
-            ">
+            <span
+              className="
+                text-[#d4af37]
+                text-xl
+              "
+            >
               ✦
             </span>
 
 
-            <span className="
-              w-24
-              h-px
-              bg-[#d4af37]/50
-            "/>
-
+            <span
+              className="
+                w-24
+                h-px
+                bg-[#d4af37]/50
+              "
+            />
 
           </div>
 
@@ -259,6 +240,9 @@ export default function RSVP() {
 
 
 
+
+
+        {/* FORM */}
 
         <motion.form
 
@@ -315,6 +299,11 @@ export default function RSVP() {
 
 
 
+
+
+          {/* FORMSUBMIT SETTINGS */}
+
+
           <input
             type="hidden"
             name="_captcha"
@@ -334,6 +323,18 @@ export default function RSVP() {
             name="_template"
             value="table"
           />
+
+
+
+          {/* VERCEL REDIRECT */}
+
+          <input
+            type="hidden"
+            name="_next"
+            value={`${process.env.NEXT_PUBLIC_SITE_URL}/thank-you`}
+          />
+
+
 
 
 
@@ -362,6 +363,8 @@ export default function RSVP() {
             "
 
           />
+
+
 
 
 
@@ -402,6 +405,7 @@ export default function RSVP() {
 
 
 
+
           <select
 
             required
@@ -426,9 +430,11 @@ export default function RSVP() {
               Will you attend?
             </option>
 
+
             <option value="Yes">
               Yes, I will attend
             </option>
+
 
             <option value="No">
               Sorry, I can't come
@@ -436,6 +442,7 @@ export default function RSVP() {
 
 
           </select>
+
 
 
 
@@ -473,17 +480,21 @@ export default function RSVP() {
 
 
 
+
           <motion.button
 
             type="submit"
+
 
             whileHover={{
               scale:1.04
             }}
 
+
             whileTap={{
               scale:.96
             }}
+
 
 
             className="
@@ -502,6 +513,7 @@ export default function RSVP() {
           >
 
             Confirm Attendance ✦
+
 
           </motion.button>
 

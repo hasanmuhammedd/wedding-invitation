@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useMusic } from "./MusicProvider";
 
@@ -12,38 +12,53 @@ export default function Envelope({
 }) {
 
 
-  const [open,setOpen] = useState(false);
-  const [opening,setOpening] = useState(false);
-
+  const [clicked,setClicked] = useState(false);
+  const [stars,setStars] = useState<any[]>([]);
 
   const { playMusic } = useMusic();
 
 
 
+  useEffect(()=>{
 
-  const handleOpen = () => {
+    setStars(
+      Array.from({length:180}).map(()=>({
+
+        size:Math.random()*4+1,
+
+        left:Math.random()*100,
+
+        top:Math.random()*100,
+
+        delay:Math.random()*5,
+
+        duration:2+Math.random()*5,
+
+        opacity:Math.random()
+
+      }))
+    );
+
+  },[]);
 
 
-    if(opening) return;
-
-
-    setOpening(true);
-
-    setOpen(true);
 
 
 
-    // PLAY MUSIC AFTER USER CLICK
+  const handleClick = ()=>{
+
+    if(clicked) return;
+
+    setClicked(true);
+
     playMusic();
-
-
 
 
     setTimeout(()=>{
 
       onOpen();
 
-    },2200);
+    },2500);
 
 
   };
@@ -52,488 +67,516 @@ export default function Envelope({
 
 
 
-  return (
+return (
 
-    <section
+<section
 
-      onClick={!open ? handleOpen : undefined}
+onClick={handleClick}
 
-      className="
-        min-h-screen
-        bg-black
-        flex
-        items-center
-        justify-center
-        overflow-hidden
-        cursor-pointer
-      "
+className="
+min-h-screen
+relative
+overflow-hidden
+cursor-pointer
+flex
+items-center
+justify-center
+bg-black
+"
 
-    >
 
+>
 
 
+{/* Space background */}
 
+<div
 
-      <motion.div
+className="
+absolute
+inset-0
+bg-gradient-to-b
+from-[#000005]
+via-[#05051a]
+to-black
+"
 
+/>
 
-        initial={{
-          opacity:0,
-          scale:.85
-        }}
 
 
-        animate={{
-          opacity:1,
-          scale:1
-        }}
+{/* Galaxy nebula */}
 
+<motion.div
 
-        transition={{
-          duration:1
-        }}
+className="
+absolute
+w-[900px]
+h-[900px]
+rounded-full
+bg-purple-900/20
+blur-[180px]
+"
 
+animate={{
 
-        className="relative"
+scale:[1,1.2,1],
 
+opacity:[0.3,0.7,0.3]
 
-      >
+}}
 
+transition={{
 
+duration:12,
 
+repeat:Infinity
 
+}}
 
-        <div
+/>
 
-          className="
-            relative
-            w-[380px]
-            h-[250px]
-            rounded-xl
-            overflow-hidden
-            bg-gradient-to-br
-            from-[#d4af37]
-            via-[#b8860b]
-            to-[#6b4f0a]
-            shadow-[0_40px_100px_rgba(212,175,55,.25)]
-          "
 
-        >
 
 
 
+{/* Huge moon */}
 
+<motion.div
 
-          {/* LETTER */}
 
-          <motion.div
+className="
+absolute
+top-[8%]
+left-1/2
+-translate-x-1/2
+w-[520px]
+h-[520px]
+rounded-full
+bg-gradient-to-br
+from-[#fff8d8]
+via-[#e6d39a]
+to-[#8c7540]
+shadow-[0_0_120px_rgba(255,220,120,0.7)]
+"
 
 
-            animate={
+animate={{
 
-              open
+scale:[1,1.03,1]
 
-              ?
+}}
 
-              {
-                y:-230,
-                opacity:1
-              }
 
-              :
+transition={{
 
-              {
-                y:120,
-                opacity:0
-              }
+duration:8,
 
-            }
+repeat:Infinity
 
+}}
 
 
-            transition={
+>
 
-              open
 
-              ?
+{/* Moon craters */}
 
-              {
-                delay:.9,
-                duration:1.2,
-                ease:"easeOut"
-              }
+<div className="
+absolute
+w-20
+h-20
+rounded-full
+bg-black/10
+top-24
+left-32
+"/>
 
-              :
 
-              {
-                duration:.5
-              }
+<div className="
+absolute
+w-12
+h-12
+rounded-full
+bg-black/10
+top-60
+right-40
+"/>
 
-            }
 
+<div className="
+absolute
+w-24
+h-24
+rounded-full
+bg-black/10
+bottom-28
+left-60
+"/>
 
 
-            className="
-              absolute
-              bottom-0
-              left-1/2
-              -translate-x-1/2
-              w-[280px]
-              h-[190px]
-              bg-[#fffdf7]
-              rounded-t-lg
-              shadow-2xl
-              z-20
-              flex
-              items-center
-              justify-center
-            "
+</motion.div>
 
 
-          >
 
 
 
-            <div className="text-center">
 
 
-              <p
-                className="
-                  text-[10px]
-                  tracking-[.5em]
-                  text-neutral-500
-                "
-              >
-                WEDDING INVITATION
-              </p>
 
 
+{/* Stars */}
 
-              <h1
-                className="
-                  mt-5
-                  text-4xl
-                  font-serif
-                  text-black
-                "
-              >
-                Hassan
-              </h1>
+<div className="absolute inset-0">
 
 
+{
 
+stars.map((star,i)=>(
 
-              <p
-                className="
-                  text-3xl
-                  text-[#d4af37]
-                  font-serif
-                "
-              >
-                &
-              </p>
 
+<motion.span
 
+key={i}
 
+className="
+absolute
+rounded-full
+bg-white
+"
 
-              <h1
-                className="
-                  text-4xl
-                  font-serif
-                  text-black
-                "
-              >
-                Safa
-              </h1>
 
+style={{
 
+width:star.size,
 
+height:star.size,
 
-              <p
-                className="
-                  mt-4
-                  text-xs
-                  text-neutral-500
-                "
-              >
-                06 September 2026
-              </p>
+left:`${star.left}%`,
 
+top:`${star.top}%`
 
-            </div>
+}}
 
 
-          </motion.div>
+animate={{
 
+opacity:[
+0.1,
+1,
+0.1
+],
 
+scale:[
+1,
+1.8,
+1
+]
 
+}}
 
 
+transition={{
 
+duration:star.duration,
 
+repeat:Infinity,
 
-          {/* BACK */}
+delay:star.delay
 
-          <div
-            className="
-              absolute
-              inset-0
-              bg-[#8b6508]
-            "
-          />
+}}
 
 
+/>
 
 
+))
 
 
+}
 
 
+</div>
 
-          {/* LEFT */}
 
-          <div
 
-            className="
-              absolute
-              left-0
-              bottom-0
-              w-1/2
-              h-full
-              bg-[#c19a27]
-              z-30
-            "
 
 
-            style={{
 
-              clipPath:
-              "polygon(0 0,100% 50%,0 100%)"
 
-            }}
 
-          />
 
 
+{/* Content */}
 
+<motion.div
 
+initial={{
 
+opacity:0,
 
+y:80
 
+}}
 
+animate={{
 
-          {/* RIGHT */}
+opacity:1,
 
-          <div
+y:0
 
-            className="
-              absolute
-              right-0
-              bottom-0
-              w-1/2
-              h-full
-              bg-[#a67c16]
-              z-30
-            "
+}}
 
+transition={{
 
-            style={{
+duration:1.5
 
-              clipPath:
-              "polygon(100% 0,0 50%,100% 100%)"
+}}
 
-            }}
+className="
+relative
+z-10
+flex
+flex-col
+items-center
+"
 
-          />
+>
 
 
 
 
 
+{/* Bird */}
 
+<motion.div
 
 
+animate={
 
-          {/* FRONT */}
+clicked
 
-          <div
+?
 
-            className="
-              absolute
-              bottom-0
-              w-full
-              h-[55%]
-              bg-[#d4af37]
-              z-40
-            "
+{
 
+scale:2.5,
 
-            style={{
+x:300,
 
-              clipPath:
-              "polygon(0 100%,50% 40%,100% 100%)"
+y:-650,
 
-            }}
+rotate:-35,
 
-          />
+opacity:0
 
+}
 
 
+:
 
+{
 
+y:[0,-25,0],
 
+rotate:[0,5,-5,0]
 
+}
 
+}
 
 
 
-          {/* TOP FLAP */}
+transition={
 
-          <motion.div
 
+clicked
 
-            animate={
+?
 
-              open
+{
 
-              ?
+duration:2.5,
 
-              {
-                rotateX:-180
-              }
+ease:"easeInOut"
 
-              :
+}
 
-              {
-                rotateX:0
-              }
+:
 
-            }
+{
 
+duration:4,
 
+repeat:Infinity
 
-            transition={{
+}
 
-              duration:1,
-              ease:"easeInOut"
+}
 
-            }}
 
+className="
+relative
+pointer-events-none
+"
 
 
-            style={{
+>
 
-              transformOrigin:"top",
-              transformStyle:"preserve-3d"
 
-            }}
+<div
 
+className="
+absolute
+inset-[-50px]
+bg-yellow-400/30
+blur-3xl
+rounded-full
+"
 
+/>
 
-            className="
-              absolute
-              top-0
-              left-0
-              w-full
-              h-[60%]
-              z-50
-            "
 
 
-          >
+<div
 
+className="
+text-[140px]
+drop-shadow-[0_0_50px_rgba(255,220,100,.8)]
+"
 
+>
 
-            <div
+🕊️
 
-              className="
-                w-full
-                h-full
-                bg-gradient-to-b
-                from-[#f0d878]
-                to-[#b8860b]
-              "
+</div>
 
 
-              style={{
 
-                clipPath:
-                "polygon(0 0,100% 0,50% 100%)"
 
-              }}
 
 
-            />
+{/* Letter */}
 
+<div
 
-          </motion.div>
+className="
+absolute
+left-28
+top-12
+w-[180px]
+h-[120px]
+rounded-xl
+bg-gradient-to-br
+from-white
+to-[#dfc98c]
+border
+border-yellow-400
+shadow-2xl
+flex
+items-center
+justify-center
+"
 
 
+>
 
 
-        </div>
+<div
 
+className="
+text-black
+text-center
+font-serif
+text-sm
+"
 
+>
 
+💌
 
+<br/>
 
+<span className="tracking-[0.3em]">
 
+HASSAN
 
+</span>
 
-        {!open && (
+<br/>
 
+&
 
-          <motion.p
+<br/>
 
+<span className="tracking-[0.3em]">
 
-            animate={{
+SAFA
 
-              opacity:[
-                .4,
-                1,
-                .4
-              ]
+</span>
 
-            }}
 
+</div>
 
 
-            transition={{
+</div>
 
-              duration:2,
-              repeat:Infinity
 
-            }}
 
+</motion.div>
 
 
-            className="
-              mt-10
-              text-center
-              text-[#d4af37]
-              tracking-[.5em]
-              text-sm
-            "
 
 
-          >
 
-            OPEN INVITATION
 
+{
 
-          </motion.p>
+!clicked &&
 
+<motion.div
 
-        )}
+animate={{
 
+opacity:[0.4,1,0.4]
 
+}}
 
-      </motion.div>
+transition={{
 
+duration:2,
 
+repeat:Infinity
 
-    </section>
+}}
 
-  );
+className="
+mt-20
+text-yellow-400
+tracking-[0.7em]
+text-xs
+font-serif
+"
+
+>
+
+TOUCH THE BIRD
+
+</motion.div>
+
+}
+
+
+
+</motion.div>
+
+
+
+
+
+
+</section>
+
+);
 
 }

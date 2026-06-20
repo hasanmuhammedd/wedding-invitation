@@ -24,7 +24,7 @@ export default function EventDetails() {
     {
       icon:"⌖",
       title:"Location",
-      value:"Wedding Venue"
+      value:"Al Jawhara Hall"
     }
 
   ];

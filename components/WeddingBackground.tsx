@@ -38,10 +38,17 @@ export default function WeddingBackground() {
 
   return (
 
-    <>
+    <div
+      className="
+        absolute
+        inset-0
+        z-0
+        pointer-events-none
+      "
+    >
 
 
-      {/* BLACK BASE */}
+      {/* BLACK BACKGROUND */}
 
       <div
         className="
@@ -55,11 +62,12 @@ export default function WeddingBackground() {
 
 
 
-      {/* CENTER GOLD LIGHT */}
+      {/* GOLD CENTER GLOW */}
 
       <motion.div
 
         animate={{
+
           scale:[
             1,
             1.3,
@@ -71,13 +79,16 @@ export default function WeddingBackground() {
             .35,
             .15
           ]
+
         }}
 
 
         transition={{
+
           duration:12,
           repeat:Infinity,
           ease:"easeInOut"
+
         }}
 
 
@@ -102,7 +113,7 @@ export default function WeddingBackground() {
 
 
 
-      {/* MOVING LIGHT RAYS */}
+      {/* ROTATING GOLD LIGHT */}
 
       <motion.div
 
@@ -111,9 +122,11 @@ export default function WeddingBackground() {
         }}
 
         transition={{
+
           duration:60,
           repeat:Infinity,
           ease:"linear"
+
         }}
 
 
@@ -133,8 +146,9 @@ export default function WeddingBackground() {
 
 
 
-      {/* GOLD PARTICLES */}
 
+
+      {/* FLOATING GOLD PARTICLES */}
 
       {
         particles.map((p,i)=>(
@@ -146,8 +160,8 @@ export default function WeddingBackground() {
             key={i}
 
 
-
             animate={{
+
 
               y:[
                 0,
@@ -155,11 +169,13 @@ export default function WeddingBackground() {
                 0
               ],
 
+
               opacity:[
                 0,
                 .9,
                 0
               ],
+
 
               scale:[
                 .5,
@@ -167,11 +183,13 @@ export default function WeddingBackground() {
                 .5
               ]
 
+
             }}
 
 
 
             transition={{
+
 
               duration:
                 4 + (i % 4),
@@ -181,30 +199,48 @@ export default function WeddingBackground() {
                 i * .15,
 
 
-              repeat:Infinity,
+              repeat:
+                Infinity,
 
 
-              ease:"easeInOut"
+              ease:
+                "easeInOut"
+
 
             }}
 
 
 
+
             className="
+
               absolute
+
               w-[3px]
+
               h-[3px]
+
               rounded-full
+
               bg-[#d4af37]
+
               shadow-[0_0_25px_#d4af37]
+
             "
+
 
 
 
             style={{
 
-              left:`${p.x}%`,
-              top:`${p.y}%`
+
+              left:
+                `${p.x}%`,
+
+
+              top:
+                `${p.y}%`
+
 
             }}
 
@@ -215,6 +251,7 @@ export default function WeddingBackground() {
 
         ))
       }
+
 
 
 
@@ -242,6 +279,7 @@ export default function WeddingBackground() {
 
 
 
+
       {/* GOLD FRAME */}
 
       <div
@@ -253,15 +291,13 @@ export default function WeddingBackground() {
           rounded-[50px]
           border
           border-[#d4af37]/20
-          pointer-events-none
         "
 
       />
 
 
 
-
-    </>
+    </div>
 
   );
 

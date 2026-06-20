@@ -6,118 +6,118 @@ import { motion } from "framer-motion";
 export default function Hero() {
 
 
-  const particles = [
-    {x:5,y:20},
-    {x:15,y:70},
-    {x:25,y:40},
-    {x:35,y:85},
-    {x:45,y:25},
-    {x:55,y:60},
-    {x:65,y:15},
-    {x:75,y:80},
-    {x:85,y:35},
-    {x:95,y:65},
-    {x:20,y:90},
-    {x:40,y:55},
-    {x:60,y:90},
-    {x:80,y:55},
-    {x:10,y:45},
-    {x:70,y:25},
-    {x:30,y:15},
-    {x:90,y:20},
-    {x:50,y:75},
-    {x:12,y:85},
-    {x:88,y:85},
-    {x:35,y:60},
-    {x:65,y:50},
-    {x:75,y:10},
-    {x:45,y:95}
-  ];
+const particles = [
+{x:5,y:20},
+{x:15,y:70},
+{x:25,y:40},
+{x:35,y:85},
+{x:45,y:25},
+{x:55,y:60},
+{x:65,y:15},
+{x:75,y:80},
+{x:85,y:35},
+{x:95,y:65},
+{x:20,y:90},
+{x:40,y:55},
+{x:60,y:90},
+{x:80,y:55},
+{x:10,y:45},
+{x:70,y:25},
+{x:30,y:15},
+{x:90,y:20},
+{x:50,y:75},
+{x:12,y:85},
+{x:88,y:85},
+{x:35,y:60},
+{x:65,y:50},
+{x:75,y:10},
+{x:45,y:95}
+];
 
 
 
-  return (
+return (
 
-    <section
+<section
 
-      className="
-        relative
-        min-h-screen
-        overflow-hidden
-        flex
-        items-center
-        justify-center
-        text-center
-        px-6
-        bg-black
-      "
+className="
+relative
+min-h-screen
+overflow-hidden
+flex
+items-center
+justify-center
+text-center
+px-6
+bg-black
+"
 
-    >
+>
 
 
 
 
-      {/* BASE */}
 
-      <div
-        className="
-          absolute
-          inset-0
-          bg-black
-        "
-      />
+{/* BACKGROUND */}
 
+<div
 
+className="
+absolute
+inset-0
+bg-black
+"
 
+/>
 
 
 
 
-      {/* GOLD AURA */}
 
-      <motion.div
 
-        animate={{
+{/* GOLD LIGHT */}
 
-          scale:[
-            1,
-            1.25,
-            1
-          ],
+<motion.div
 
-          opacity:[
-            .15,
-            .4,
-            .15
-          ]
+animate={{
 
-        }}
+scale:[
+1,
+1.25,
+1
+],
 
+opacity:[
+.15,
+.4,
+.15
+]
 
-        transition={{
+}}
 
-          duration:10,
-          repeat:Infinity,
-          ease:"easeInOut"
+transition={{
 
-        }}
+duration:10,
+repeat:Infinity,
+ease:"easeInOut"
 
+}}
 
+className="
+absolute
+top-1/2
+left-1/2
+-translate-x-1/2
+-translate-y-1/2
+w-[1000px]
+h-[1000px]
+rounded-full
+bg-[#d4af37]/20
+blur-[220px]
+"
 
-        className="
-          absolute
-          top-1/2
-          left-1/2
-          -translate-x-1/2
-          -translate-y-1/2
-          w-[1000px]
-          h-[1000px]
-          rounded-full
-          bg-[#d4af37]/20
-          blur-[220px]
-        "
+/>
 
-      />
 
 
 
@@ -125,130 +125,130 @@ export default function Hero() {
 
 
 
-      {/* MOVING LIGHT */}
+{/* ROTATING LIGHT */}
 
-      <motion.div
+<motion.div
 
-        animate={{
-          rotate:360
-        }}
+animate={{
+rotate:360
+}}
 
-        transition={{
-          duration:70,
-          repeat:Infinity,
-          ease:"linear"
-        }}
+transition={{
 
-        className="
-          absolute
-          inset-0
-          opacity-[0.08]
-          bg-[conic-gradient(from_0deg,transparent,#d4af37,transparent)]
-          blur-3xl
-        "
+duration:70,
+repeat:Infinity,
+ease:"linear"
 
-      />
+}}
 
+className="
+absolute
+inset-0
+opacity-[0.08]
+bg-[conic-gradient(from_0deg,transparent,#d4af37,transparent)]
+blur-3xl
+"
 
+/>
 
 
 
 
 
-      {/* VIGNETTE */}
 
-      <div
 
-        className="
-          absolute
-          inset-0
-          bg-[radial-gradient(circle,transparent_25%,black_85%)]
-        "
 
-      />
+{/* VIGNETTE */}
 
+<div
 
+className="
+absolute
+inset-0
+bg-[radial-gradient(circle,transparent_20%,black_85%)]
+"
 
+/>
 
 
 
 
 
-      {/* PARTICLES */}
 
-      {
-        particles.map((p,i)=>(
 
 
-          <motion.span
+{/* PARTICLES */}
 
-            key={i}
 
+{
+particles.map((p,i)=>(
 
-            animate={{
 
-              y:[
-                0,
-                -60,
-                0
-              ],
+<motion.span
 
-              opacity:[
-                0,
-                1,
-                0
-              ],
+key={i}
 
-              scale:[
-                .5,
-                1.3,
-                .5
-              ]
 
-            }}
+animate={{
 
+y:[
+0,
+-60,
+0
+],
 
+opacity:[
+0,
+1,
+0
+],
 
-            transition={{
+scale:[
+.5,
+1.4,
+.5
+]
 
-              duration:
-                4+(i%4),
+}}
 
-              repeat:Infinity,
 
-              delay:
-                i*.2
+transition={{
 
-            }}
+duration:
+4+(i%4),
 
+repeat:Infinity,
 
+delay:
+i*.2
 
-            className="
-              absolute
-              w-[3px]
-              h-[3px]
-              rounded-full
-              bg-[#d4af37]
-              shadow-[0_0_25px_#d4af37]
-            "
+}}
 
 
+className="
+absolute
+w-[3px]
+h-[3px]
+rounded-full
+bg-[#d4af37]
+shadow-[0_0_25px_#d4af37]
+"
 
-            style={{
 
-              left:`${p.x}%`,
-              top:`${p.y}%`
+style={{
 
-            }}
+left:`${p.x}%`,
+top:`${p.y}%`
 
+}}
 
-          />
 
+/>
 
-        ))
-      }
 
+))
 
+}
 
 
 
@@ -256,21 +256,21 @@ export default function Hero() {
 
 
 
-      {/* FRAME */}
 
-      <div
+{/* FRAME */}
 
-        className="
-          absolute
-          inset-6
-          md:inset-10
-          rounded-[50px]
-          border
-          border-[#d4af37]/20
-        "
+<div
 
-      />
+className="
+absolute
+inset-6
+md:inset-10
+rounded-[50px]
+border
+border-[#d4af37]/20
+"
 
+/>
 
 
 
@@ -279,292 +279,467 @@ export default function Hero() {
 
 
 
-      {/* CONTENT */}
+{/* CORNER DECORATIONS */}
 
-      <motion.div
+<div className="
+absolute
+top-12
+left-12
+w-20
+h-20
+border-t
+border-l
+border-[#d4af37]/40
+rounded-tl-3xl
+"
+/>
 
 
-        initial={{
+<div className="
+absolute
+bottom-12
+right-12
+w-20
+h-20
+border-b
+border-r
+border-[#d4af37]/40
+rounded-br-3xl
+"
+/>
 
-          opacity:0,
-          y:50,
-          scale:.96
 
-        }}
 
 
-        animate={{
 
-          opacity:1,
-          y:0,
-          scale:1
 
-        }}
 
 
 
-        transition={{
 
-          duration:1.5
+{/* CONTENT */}
 
-        }}
+<motion.div
 
 
+initial={{
 
-        className="
-          relative
-          z-10
-        "
+opacity:0,
+y:50,
+scale:.96
 
-      >
+}}
 
 
+animate={{
 
+opacity:1,
+y:0,
+scale:1
 
+}}
 
 
 
-        {/* BISMILLAH */}
+transition={{
 
-        <motion.h2
+duration:1.5
 
-          initial={{
-            opacity:0
-          }}
+}}
 
-          animate={{
-            opacity:1
-          }}
 
-          transition={{
-            delay:.4,
-            duration:1
-          }}
 
+className="
+relative
+z-10
+"
 
-          dir="rtl"
+>
 
 
-          className="
-            text-3xl
-            md:text-5xl
-            font-serif
-            text-[#d4af37]
-            leading-loose
-            drop-shadow-[0_0_25px_rgba(212,175,55,.4)]
-          "
 
-        >
 
-          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
 
-        </motion.h2>
 
 
+{/* BISMILLAH */}
 
+<motion.h2
 
 
+initial={{
+opacity:0
+}}
 
 
+animate={{
+opacity:1
+}}
 
 
-        <div
+transition={{
 
-          className="
-            flex
-            justify-center
-            items-center
-            gap-5
-            my-8
-          "
+delay:.4,
+duration:1
 
-        >
+}}
 
-          <span className="w-24 h-px bg-[#d4af37]/50"/>
 
-          <span className="text-[#d4af37] text-xl">
-            ✦
-          </span>
+dir="rtl"
 
-          <span className="w-24 h-px bg-[#d4af37]/50"/>
 
-        </div>
+className="
+text-2xl
+md:text-4xl
+font-serif
+text-[#d4af37]
+leading-loose
+drop-shadow-[0_0_25px_rgba(212,175,55,.4)]
+"
 
+>
 
+بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
 
+</motion.h2>
 
 
 
 
 
-        <p
 
-          className="
-            uppercase
-            tracking-[.6em]
-            text-xs
-            md:text-sm
-            text-[#d4af37]
-          "
 
-        >
+<div
 
-          Wedding Invitation
+className="
+flex
+justify-center
+items-center
+gap-5
+my-10
+"
 
-        </p>
+>
 
+<span className="
+w-24
+h-px
+bg-[#d4af37]/40
+"/>
 
 
+<span className="
+text-[#d4af37]
+text-xl
+">
 
+✦
 
+</span>
 
 
-        <div className="mt-10">
+<span className="
+w-24
+h-px
+bg-[#d4af37]/40
+"/>
 
 
-          <h1
+</div>
 
-            className="
-              text-5xl
-              md:text-8xl
-              font-serif
-              text-white
-            "
 
-          >
 
-            Hassan Eltaher
 
-          </h1>
 
 
 
-          <div
 
-            className="
-              flex
-              items-center
-              justify-center
-              gap-6
-              my-5
-            "
+<p
 
-          >
+className="
+uppercase
+tracking-[.7em]
+text-xs
+text-[#d4af37]
+"
 
-            <span className="w-20 h-px bg-[#d4af37]/50"/>
+>
 
+Wedding Invitation
 
-            <span
-              className="
-                text-5xl
-                text-[#d4af37]
-                font-serif
-              "
-            >
-              &
-            </span>
+</p>
 
 
-            <span className="w-20 h-px bg-[#d4af37]/50"/>
 
-          </div>
 
 
 
 
-          <h2
 
-            className="
-              text-5xl
-              md:text-8xl
-              font-serif
-              text-white
-            "
 
-          >
+<div className="mt-12">
 
-            Safa Ehab
 
-          </h2>
 
 
-        </div>
 
+<motion.h1
 
 
+animate={{
 
+textShadow:[
 
+"0 0 10px rgba(212,175,55,.2)",
 
+"0 0 35px rgba(212,175,55,.6)",
 
+"0 0 10px rgba(212,175,55,.2)"
 
-        <motion.div
+]
 
-          initial={{
-            opacity:0,
-            y:20
-          }}
+}}
 
-          animate={{
-            opacity:1,
-            y:0
-          }}
 
-          transition={{
-            delay:1.5
-          }}
+transition={{
 
+duration:4,
+repeat:Infinity
 
-          className="mt-12"
+}}
 
-        >
 
 
-          <p
+className="
+text-5xl
+md:text-7xl
+font-serif
+text-white
+"
 
-            className="
-              text-xl
-              md:text-2xl
-              text-neutral-300
-              font-serif
-            "
+>
 
-          >
+Hassan Eltaher
 
-            06 September 2026
+</motion.h1>
 
-          </p>
 
 
 
-          <p
 
-            className="
-              mt-5
-              text-[#d4af37]
-              tracking-[0.5em]
-              uppercase
-            "
 
-          >
 
-            7:30 PM
 
-          </p>
+<div
 
+className="
+flex
+items-center
+justify-center
+gap-6
+my-6
+"
 
+>
 
-        </motion.div>
+<span className="
+w-20
+h-px
+bg-[#d4af37]/50
+"/>
 
 
+<span
 
+className="
+text-5xl
+font-serif
+text-[#d4af37]
+"
 
+>
 
-      </motion.div>
+&
 
+</span>
 
 
-    </section>
+<span className="
+w-20
+h-px
+bg-[#d4af37]/50
+"/>
 
-  );
+
+</div>
+
+
+
+
+
+
+
+
+<motion.h2
+
+
+animate={{
+
+textShadow:[
+
+"0 0 10px rgba(212,175,55,.2)",
+
+"0 0 35px rgba(212,175,55,.6)",
+
+"0 0 10px rgba(212,175,55,.2)"
+
+]
+
+}}
+
+
+transition={{
+
+duration:4,
+repeat:Infinity,
+delay:1
+
+}}
+
+
+
+className="
+text-5xl
+md:text-7xl
+font-serif
+text-white
+"
+
+>
+
+Safa Ehab
+
+</motion.h2>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<motion.div
+
+
+initial={{
+
+opacity:0,
+y:20
+
+}}
+
+
+animate={{
+
+opacity:1,
+y:0
+
+}}
+
+
+transition={{
+
+delay:1.5
+
+}}
+
+
+
+className="
+mt-14
+"
+
+>
+
+
+
+<div
+
+className="
+inline-block
+px-10
+py-5
+border
+border-[#d4af37]/40
+rounded-full
+bg-black/30
+backdrop-blur
+"
+
+>
+
+
+<p
+
+className="
+text-xl
+md:text-2xl
+text-neutral-200
+font-serif
+"
+
+>
+
+06 September 2026
+
+</p>
+
+
+
+<p
+
+className="
+mt-3
+text-[#d4af37]
+tracking-[.6em]
+text-sm
+uppercase
+"
+
+>
+
+7:30 PM
+
+</p>
+
+
+</div>
+
+
+
+</motion.div>
+
+
+
+
+
+
+
+
+</motion.div>
+
+
+
+
+</section>
+
+);
 
 }
