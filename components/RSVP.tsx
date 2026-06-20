@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 
 export default function RSVP() {
 
-
   return (
 
     <section
@@ -20,11 +19,9 @@ export default function RSVP() {
       "
     >
 
-
       {/* GOLD GLOW */}
 
       <motion.div
-
         animate={{
           scale:[1,1.25,1],
           opacity:[0.15,0.35,0.15]
@@ -47,9 +44,7 @@ export default function RSVP() {
           bg-[#d4af37]/20
           blur-[220px]
         "
-
       />
-
 
 
       {/* GOLD PARTICLES */}
@@ -93,8 +88,6 @@ export default function RSVP() {
 
 
 
-
-
       {/* FRAME */}
 
       <div
@@ -109,10 +102,6 @@ export default function RSVP() {
 
 
 
-
-
-
-
       <div
         className="
           relative
@@ -121,10 +110,6 @@ export default function RSVP() {
           mx-auto
         "
       >
-
-
-
-
 
 
         {/* TITLE */}
@@ -156,7 +141,6 @@ export default function RSVP() {
 
         >
 
-
           <p
             className="
               uppercase
@@ -166,13 +150,8 @@ export default function RSVP() {
               mb-6
             "
           >
-
             We Would Love To See You
-
           </p>
-
-
-
 
 
           <h2
@@ -183,13 +162,8 @@ export default function RSVP() {
               text-[#d4af37]
             "
           >
-
             RSVP
-
           </h2>
-
-
-
 
 
           <div
@@ -209,7 +183,6 @@ export default function RSVP() {
                 bg-[#d4af37]/50
               "
             />
-
 
             <span
               className="
@@ -238,19 +211,13 @@ export default function RSVP() {
 
 
 
-
-
-
-
         {/* FORM */}
 
         <motion.form
 
-
           action="https://formsubmit.co/hassaneltaher@icloud.com"
 
           method="POST"
-
 
 
           initial={{
@@ -258,25 +225,18 @@ export default function RSVP() {
             scale:.95
           }}
 
-
-
           whileInView={{
             opacity:1,
             scale:1
           }}
 
-
-
           viewport={{
             once:true
           }}
 
-
-
           transition={{
             duration:.8
           }}
-
 
 
           className="
@@ -292,17 +252,11 @@ export default function RSVP() {
             shadow-[0_0_70px_rgba(212,175,55,.15)]
           "
 
-
         >
 
 
 
-
-
-
-
           {/* FORMSUBMIT SETTINGS */}
-
 
           <input
             type="hidden"
@@ -325,29 +279,21 @@ export default function RSVP() {
           />
 
 
-
-          {/* VERCEL REDIRECT */}
+          {/* REDIRECT AFTER SUCCESS */}
 
           <input
             type="hidden"
             name="_next"
-            value={`${process.env.NEXT_PUBLIC_SITE_URL}/thank-you`}
+            value="https://YOUR-VERCEL-DOMAIN.vercel.app/thank-you"
           />
 
 
 
 
 
-
-
-
-
           <input
-
             required
-
             name="name"
-
             placeholder="Full Name"
 
             className="
@@ -361,27 +307,17 @@ export default function RSVP() {
               outline-none
               focus:border-[#d4af37]
             "
-
           />
 
 
 
 
 
-
-
-
-
           <input
-
             required
-
             name="guests"
-
             type="number"
-
             min="1"
-
             placeholder="Number of Guests"
 
             className="
@@ -395,21 +331,14 @@ export default function RSVP() {
               outline-none
               focus:border-[#d4af37]
             "
-
           />
 
 
 
 
 
-
-
-
-
           <select
-
             required
-
             name="attendance"
 
             className="
@@ -423,23 +352,19 @@ export default function RSVP() {
               outline-none
               focus:border-[#d4af37]
             "
-
           >
 
             <option value="">
               Will you attend?
             </option>
 
-
             <option value="Yes">
               Yes, I will attend
             </option>
 
-
             <option value="No">
               Sorry, I can't come
             </option>
-
 
           </select>
 
@@ -447,14 +372,8 @@ export default function RSVP() {
 
 
 
-
-
-
-
           <textarea
-
             name="message"
-
             placeholder="Message (optional)"
 
             className="
@@ -470,12 +389,7 @@ export default function RSVP() {
               resize-none
               focus:border-[#d4af37]
             "
-
           />
-
-
-
-
 
 
 
@@ -485,17 +399,13 @@ export default function RSVP() {
 
             type="submit"
 
-
             whileHover={{
               scale:1.04
             }}
 
-
             whileTap={{
               scale:.96
             }}
-
-
 
             className="
               w-full
@@ -514,9 +424,7 @@ export default function RSVP() {
 
             Confirm Attendance ✦
 
-
           </motion.button>
-
 
 
         </motion.form>
@@ -528,5 +436,4 @@ export default function RSVP() {
     </section>
 
   );
-
 }
