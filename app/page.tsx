@@ -10,7 +10,15 @@ import MusicProvider from "@/components/MusicProvider";
 export default function Home() {
 
 
-  const [opened,setOpened] = useState(false);
+  const [opened, setOpened] = useState(false);
+
+
+
+  const handleOpen = () => {
+
+    setOpened(true);
+
+  };
 
 
 
@@ -20,30 +28,41 @@ export default function Home() {
 
 
       <main
+
         className="
-          bg-black
-          min-h-screen
+        min-h-screen
+        bg-black
+        overflow-hidden
         "
+
       >
 
 
-        {!opened ? (
+        {
 
-          <Envelope
+          opened
 
-            onOpen={()=>setOpened(true)}
+          ?
 
-          />
+          (
 
+            <WeddingPage />
 
-        ) : (
+          )
 
+          :
 
-          <WeddingPage />
+          (
 
+            <Envelope
 
-        )}
+              onOpen={handleOpen}
 
+            />
+
+          )
+
+        }
 
 
       </main>
@@ -52,6 +71,5 @@ export default function Home() {
     </MusicProvider>
 
   );
-
 
 }

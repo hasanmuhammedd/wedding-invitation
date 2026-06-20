@@ -1,8 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
-import Envelope from "./Envelope";
 import Hero from "./Hero";
 import EventDetails from "./EventDetails";
 import Location from "./Location";
@@ -15,56 +12,38 @@ import MusicButton from "./MusicButton";
 export default function WeddingPage() {
 
 
-  const [opened, setOpened] = useState(false);
-
-
   return (
 
     <main
+
       className="
-        bg-black
-        text-white
-        overflow-hidden
+      bg-black
+      text-white
+      overflow-hidden
       "
+
     >
 
 
-      {!opened && (
-        <Envelope
-          onOpen={() => setOpened(true)}
-        />
-      )}
+      <MusicButton />
 
 
-
-      {opened && (
-
-        <>
-
-          <MusicButton />
+      <Hero />
 
 
-          <Hero />
+      <Countdown />
 
 
-          <Countdown />
+      <EventDetails />
 
 
-          <EventDetails />
+      <Location />
 
 
-          <Location />
+      <RSVP />
 
 
-          <RSVP />
-
-
-          <Footer />
-
-        </>
-
-      )}
-
+      <Footer />
 
 
     </main>

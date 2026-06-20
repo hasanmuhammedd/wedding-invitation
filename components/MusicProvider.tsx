@@ -29,38 +29,43 @@ export default function MusicProvider({
 
 
 
-  const playMusic = async () => {
+  const playMusic = () => {
 
-    try {
+    const audio = audioRef.current;
 
-      if(audioRef.current){
 
-        await audioRef.current.play();
+    if (!audio) return;
 
-      }
 
-    } catch(error){
+    audio
+      .play()
+      .catch((error) => {
 
-      console.log(
-        "Music error:",
-        error
-      );
+        console.log(
+          "Music error:",
+          error
+        );
 
-    }
+      });
 
   };
+
 
 
 
   const pauseMusic = () => {
 
-    if(audioRef.current){
+    const audio = audioRef.current;
 
-      audioRef.current.pause();
+
+    if(audio){
+
+      audio.pause();
 
     }
 
   };
+
 
 
 
@@ -68,17 +73,25 @@ export default function MusicProvider({
   return (
 
     <MusicContext.Provider
+
       value={{
         playMusic,
         pauseMusic
       }}
+
     >
 
+
       <audio
+
         ref={audioRef}
+
         src="/music/wedding.mp3"
+
         loop
+
         preload="auto"
+
       />
 
 
@@ -94,9 +107,12 @@ export default function MusicProvider({
 
 
 
+
 export function useMusic(){
 
+
   const context = useContext(MusicContext);
+
 
 
   if(!context){
@@ -109,5 +125,6 @@ export function useMusic(){
 
 
   return context;
+
 
 }

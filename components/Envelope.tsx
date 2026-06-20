@@ -12,53 +12,51 @@ export default function Envelope({
 }) {
 
 
-  const [clicked,setClicked] = useState(false);
-  const [stars,setStars] = useState<any[]>([]);
+  const [clicked, setClicked] = useState(false);
+  const [stars, setStars] = useState<any[]>([]);
 
   const { playMusic } = useMusic();
 
 
 
-  useEffect(()=>{
+  useEffect(() => {
 
     setStars(
-      Array.from({length:180}).map(()=>({
 
-        size:Math.random()*4+1,
+      Array.from({ length: 180 }).map(() => ({
 
-        left:Math.random()*100,
-
-        top:Math.random()*100,
-
-        delay:Math.random()*5,
-
-        duration:2+Math.random()*5,
-
-        opacity:Math.random()
+        size: Math.random() * 4 + 1,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        delay: Math.random() * 5,
+        duration: 2 + Math.random() * 5
 
       }))
+
     );
 
-  },[]);
+  }, []);
 
 
 
 
 
-  const handleClick = ()=>{
+  const handleClick = () => {
 
-    if(clicked) return;
+    if (clicked) return;
+
 
     setClicked(true);
 
     playMusic();
 
 
-    setTimeout(()=>{
+
+    setTimeout(() => {
 
       onOpen();
 
-    },2500);
+    }, 2000);
 
 
   };
@@ -67,516 +65,426 @@ export default function Envelope({
 
 
 
-return (
+  return (
 
-<section
+    <section
 
-onClick={handleClick}
+      className="
+      relative
+      min-h-screen
+      overflow-hidden
+      flex
+      items-center
+      justify-center
+      bg-black
+      "
 
-className="
-min-h-screen
-relative
-overflow-hidden
-cursor-pointer
-flex
-items-center
-justify-center
-bg-black
-"
+    >
 
 
->
 
+      {/* Background */}
 
-{/* Space background */}
+      <div
 
-<div
+        className="
+        absolute
+        inset-0
+        bg-gradient-to-b
+        from-[#000005]
+        via-[#05051a]
+        to-black
+        "
 
-className="
-absolute
-inset-0
-bg-gradient-to-b
-from-[#000005]
-via-[#05051a]
-to-black
-"
+      />
 
-/>
 
 
 
-{/* Galaxy nebula */}
 
-<motion.div
 
-className="
-absolute
-w-[900px]
-h-[900px]
-rounded-full
-bg-purple-900/20
-blur-[180px]
-"
+      {/* Moon */}
 
-animate={{
+      <motion.div
 
-scale:[1,1.2,1],
+        className="
+        absolute
+        top-[8%]
+        left-1/2
+        -translate-x-1/2
+        w-[520px]
+        h-[520px]
+        rounded-full
+        bg-gradient-to-br
+        from-[#fff8d8]
+        via-[#e6d39a]
+        to-[#8c7540]
+        shadow-[0_0_120px_rgba(255,220,120,0.7)]
+        "
 
-opacity:[0.3,0.7,0.3]
+        animate={{
 
-}}
+          scale:[1,1.03,1]
 
-transition={{
+        }}
 
-duration:12,
+        transition={{
 
-repeat:Infinity
+          duration:8,
+          repeat:Infinity
 
-}}
+        }}
 
-/>
+      >
 
+        <div
+          className="
+          absolute
+          w-20
+          h-20
+          rounded-full
+          bg-black/10
+          top-24
+          left-32
+          "
+        />
 
+        <div
+          className="
+          absolute
+          w-12
+          h-12
+          rounded-full
+          bg-black/10
+          top-60
+          right-40
+          "
+        />
 
+      </motion.div>
 
 
-{/* Huge moon */}
 
-<motion.div
 
 
-className="
-absolute
-top-[8%]
-left-1/2
--translate-x-1/2
-w-[520px]
-h-[520px]
-rounded-full
-bg-gradient-to-br
-from-[#fff8d8]
-via-[#e6d39a]
-to-[#8c7540]
-shadow-[0_0_120px_rgba(255,220,120,0.7)]
-"
 
 
-animate={{
 
-scale:[1,1.03,1]
+      {/* Stars */}
 
-}}
+      <div className="absolute inset-0">
 
 
-transition={{
+        {
 
-duration:8,
+          stars.map((star,i)=>(
 
-repeat:Infinity
 
-}}
+            <motion.span
 
+              key={i}
 
->
+              className="
+              absolute
+              rounded-full
+              bg-white
+              "
 
+              style={{
 
-{/* Moon craters */}
+                width:star.size,
+                height:star.size,
+                left:`${star.left}%`,
+                top:`${star.top}%`
 
-<div className="
-absolute
-w-20
-h-20
-rounded-full
-bg-black/10
-top-24
-left-32
-"/>
+              }}
 
 
-<div className="
-absolute
-w-12
-h-12
-rounded-full
-bg-black/10
-top-60
-right-40
-"/>
+              animate={{
 
+                opacity:[
+                  .1,
+                  1,
+                  .1
+                ],
 
-<div className="
-absolute
-w-24
-h-24
-rounded-full
-bg-black/10
-bottom-28
-left-60
-"/>
+                scale:[
+                  1,
+                  1.8,
+                  1
+                ]
 
+              }}
 
-</motion.div>
 
+              transition={{
 
+                duration:star.duration,
+                repeat:Infinity,
+                delay:star.delay
 
+              }}
 
+            />
 
+          ))
 
+        }
 
 
+      </div>
 
-{/* Stars */}
 
-<div className="absolute inset-0">
 
 
-{
 
-stars.map((star,i)=>(
 
 
-<motion.span
 
-key={i}
 
-className="
-absolute
-rounded-full
-bg-white
-"
+      {/* Bird */}
 
+      <motion.div
 
-style={{
 
-width:star.size,
+        onClick={handleClick}
 
-height:star.size,
 
-left:`${star.left}%`,
+        animate={
 
-top:`${star.top}%`
+          clicked
 
-}}
+          ?
 
+          {
 
-animate={{
+            scale:3,
+            x:450,
+            y:-700,
+            rotate:-45,
+            opacity:0
 
-opacity:[
-0.1,
-1,
-0.1
-],
+          }
 
-scale:[
-1,
-1.8,
-1
-]
+          :
 
-}}
+          {
 
+            y:[
+              0,
+              -25,
+              0
+            ],
 
-transition={{
+            rotate:[
+              0,
+              5,
+              -5,
+              0
+            ]
 
-duration:star.duration,
+          }
 
-repeat:Infinity,
+        }
 
-delay:star.delay
 
-}}
 
+        transition={
 
-/>
+          clicked
 
+          ?
 
-))
+          {
 
+            duration:2,
+            ease:"easeInOut"
 
-}
+          }
 
+          :
 
-</div>
+          {
 
+            duration:4,
+            repeat:Infinity,
+            ease:"easeInOut"
 
+          }
 
+        }
 
 
 
+        className="
+        relative
+        z-10
+        cursor-pointer
+        "
 
+      >
 
 
 
-{/* Content */}
 
-<motion.div
+        {/* Glow */}
 
-initial={{
+        <div
 
-opacity:0,
+          className="
+          absolute
+          inset-[-60px]
+          bg-yellow-400/30
+          blur-3xl
+          rounded-full
+          "
 
-y:80
+        />
 
-}}
 
-animate={{
 
-opacity:1,
 
-y:0
 
-}}
+        {/* Bird */}
 
-transition={{
+        <div
 
-duration:1.5
+          className="
+          text-[140px]
+          drop-shadow-[0_0_50px_rgba(255,220,100,.8)]
+          "
 
-}}
+        >
 
-className="
-relative
-z-10
-flex
-flex-col
-items-center
-"
+          🕊️
 
->
+        </div>
 
 
 
 
 
-{/* Bird */}
 
-<motion.div
 
+        {/* Message */}
 
-animate={
+        <div
 
-clicked
+          className="
+          absolute
+          left-28
+          top-12
+          w-[180px]
+          h-[120px]
+          rounded-xl
+          bg-gradient-to-br
+          from-white
+          to-[#dfc98c]
+          border
+          border-yellow-400
+          shadow-2xl
+          flex
+          items-center
+          justify-center
+          "
 
-?
+        >
 
-{
 
-scale:2.5,
+          <div
 
-x:300,
+            className="
+            text-black
+            text-center
+            font-serif
+            text-sm
+            "
 
-y:-650,
+          >
 
-rotate:-35,
+            💌
 
-opacity:0
+            <br/>
 
-}
+            <span className="tracking-[0.3em]">
 
+              HASSAN
 
-:
+            </span>
 
-{
 
-y:[0,-25,0],
+            <br/>
 
-rotate:[0,5,-5,0]
+            &
 
-}
+            <br/>
 
-}
 
+            <span className="tracking-[0.3em]">
 
+              SAFA
 
-transition={
+            </span>
 
 
-clicked
+          </div>
 
-?
 
-{
+        </div>
 
-duration:2.5,
 
-ease:"easeInOut"
 
-}
+      </motion.div>
 
-:
 
-{
 
-duration:4,
 
-repeat:Infinity
 
-}
 
-}
 
 
-className="
-relative
-pointer-events-none
-"
+      {!clicked && (
 
+        <motion.div
 
->
+          animate={{
 
+            opacity:[
+              .4,
+              1,
+              .4
+            ]
 
-<div
+          }}
 
-className="
-absolute
-inset-[-50px]
-bg-yellow-400/30
-blur-3xl
-rounded-full
-"
+          transition={{
 
-/>
+            duration:2,
+            repeat:Infinity
 
+          }}
 
+          className="
+          absolute
+          bottom-28
+          text-yellow-400
+          text-xs
+          tracking-[0.7em]
+          font-serif
+          "
 
-<div
+        >
 
-className="
-text-[140px]
-drop-shadow-[0_0_50px_rgba(255,220,100,.8)]
-"
+          TOUCH THE BIRD
 
->
+        </motion.div>
 
-🕊️
+      )}
 
-</div>
 
 
+    </section>
 
-
-
-
-{/* Letter */}
-
-<div
-
-className="
-absolute
-left-28
-top-12
-w-[180px]
-h-[120px]
-rounded-xl
-bg-gradient-to-br
-from-white
-to-[#dfc98c]
-border
-border-yellow-400
-shadow-2xl
-flex
-items-center
-justify-center
-"
-
-
->
-
-
-<div
-
-className="
-text-black
-text-center
-font-serif
-text-sm
-"
-
->
-
-💌
-
-<br/>
-
-<span className="tracking-[0.3em]">
-
-HASSAN
-
-</span>
-
-<br/>
-
-&
-
-<br/>
-
-<span className="tracking-[0.3em]">
-
-SAFA
-
-</span>
-
-
-</div>
-
-
-</div>
-
-
-
-</motion.div>
-
-
-
-
-
-
-{
-
-!clicked &&
-
-<motion.div
-
-animate={{
-
-opacity:[0.4,1,0.4]
-
-}}
-
-transition={{
-
-duration:2,
-
-repeat:Infinity
-
-}}
-
-className="
-mt-20
-text-yellow-400
-tracking-[0.7em]
-text-xs
-font-serif
-"
-
->
-
-TOUCH THE BIRD
-
-</motion.div>
-
-}
-
-
-
-</motion.div>
-
-
-
-
-
-
-</section>
-
-);
+  );
 
 }
