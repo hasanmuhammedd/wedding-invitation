@@ -53,7 +53,6 @@ export default function RSVP() {
         Array.from({length:25}).map((_,i)=>(
 
           <motion.span
-
             key={i}
 
             animate={{
@@ -284,7 +283,7 @@ export default function RSVP() {
           <input
             type="hidden"
             name="_next"
-            value="https://YOUR-VERCEL-DOMAIN.vercel.app/thank-you"
+            value="https://wedding-invitation-flax-xi.vercel.app/thank-you"
           />
 
 
