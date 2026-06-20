@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import WeddingBackground from "./WeddingBackground";
 
 
 export default function RSVP() {
@@ -10,7 +9,6 @@ export default function RSVP() {
   return (
 
     <section
-
       className="
         relative
         min-h-screen
@@ -20,12 +18,115 @@ export default function RSVP() {
         px-6
         overflow-hidden
       "
-
     >
 
 
+      {/* GOLD GLOW */}
 
-      <WeddingBackground />
+      <motion.div
+
+        animate={{
+          scale:[1,1.25,1],
+          opacity:[0.15,0.35,0.15]
+        }}
+
+        transition={{
+          duration:10,
+          repeat:Infinity
+        }}
+
+        className="
+          absolute
+          top-1/2
+          left-1/2
+          -translate-x-1/2
+          -translate-y-1/2
+          w-[800px]
+          h-[800px]
+          rounded-full
+          bg-[#d4af37]/20
+          blur-[220px]
+        "
+
+      />
+
+
+
+      {/* GOLD DOTS */}
+
+      {
+        Array.from({length:25}).map((_,i)=>(
+
+          <motion.span
+
+            key={i}
+
+            animate={{
+
+              y:[
+                0,
+                -50,
+                0
+              ],
+
+              opacity:[
+                0,
+                1,
+                0
+              ]
+
+            }}
+
+            transition={{
+
+              duration:4+(i%3),
+
+              repeat:Infinity,
+
+              delay:i*.2
+
+            }}
+
+            className="
+              absolute
+              w-1
+              h-1
+              rounded-full
+              bg-[#d4af37]
+              shadow-[0_0_15px_#d4af37]
+            "
+
+            style={{
+
+              left:`${(i*37)%100}%`,
+
+              top:`${(i*23)%100}%`
+
+            }}
+
+          />
+
+        ))
+      }
+
+
+
+
+
+      {/* FRAME */}
+
+      <div
+
+        className="
+          absolute
+          inset-8
+          rounded-[50px]
+          border
+          border-[#d4af37]/20
+        "
+
+      />
+
 
 
 
@@ -48,63 +149,39 @@ export default function RSVP() {
 
 
 
-
-        {/* TITLE */}
-
-
         <motion.div
 
-
           initial={{
-
             opacity:0,
             y:40
-
           }}
-
 
           whileInView={{
-
             opacity:1,
             y:0
-
           }}
-
-
 
           viewport={{
-
             once:true
-
           }}
-
-
 
           transition={{
-
             duration:1
-
           }}
-
-
 
           className="
             text-center
             mb-14
           "
 
-
         >
-
-
-
 
 
           <p
 
             className="
               uppercase
-              tracking-[.7em]
+              tracking-[0.6em]
               text-xs
               text-[#d4af37]
               mb-6
@@ -119,9 +196,6 @@ export default function RSVP() {
 
 
 
-
-
-
           <h2
 
             className="
@@ -129,7 +203,6 @@ export default function RSVP() {
               md:text-7xl
               font-serif
               text-[#d4af37]
-              drop-shadow-[0_0_30px_rgba(212,175,55,.4)]
             "
 
           >
@@ -141,15 +214,12 @@ export default function RSVP() {
 
 
 
-
-
-
           <div
 
             className="
               flex
-              items-center
               justify-center
+              items-center
               gap-5
               mt-10
             "
@@ -167,9 +237,7 @@ export default function RSVP() {
               text-[#d4af37]
               text-xl
             ">
-
               ✦
-
             </span>
 
 
@@ -183,8 +251,6 @@ export default function RSVP() {
           </div>
 
 
-
-
         </motion.div>
 
 
@@ -194,81 +260,53 @@ export default function RSVP() {
 
 
 
-
-        {/* FORM */}
-
-
         <motion.form
 
 
           action="https://formsubmit.co/hassaneltaher@icloud.com"
-
 
           method="POST"
 
 
 
           initial={{
-
             opacity:0,
             scale:.95
-
           }}
 
 
 
           whileInView={{
-
             opacity:1,
             scale:1
-
           }}
 
 
 
           viewport={{
-
             once:true
-
           }}
 
 
 
           transition={{
-
             duration:.8
-
           }}
 
 
 
-
           className="
-
             relative
-
             bg-white/5
-
             backdrop-blur-xl
-
             border
-
             border-[#d4af37]/30
-
             rounded-[40px]
-
             p-8
-
             md:p-10
-
             space-y-6
-
-            overflow-hidden
-
             shadow-[0_0_70px_rgba(212,175,55,.15)]
-
           "
-
 
 
         >
@@ -277,116 +315,25 @@ export default function RSVP() {
 
 
 
-
-
-          {/* SHINE EFFECT */}
-
-
-          <motion.div
-
-
-            animate={{
-
-              x:[
-                "-100%",
-                "100%"
-              ]
-
-            }}
-
-
-
-            transition={{
-
-              duration:6,
-              repeat:Infinity,
-              ease:"linear"
-
-            }}
-
-
-
-            className="
-
-              absolute
-
-              inset-0
-
-              bg-gradient-to-r
-
-              from-transparent
-
-              via-[#d4af37]/10
-
-              to-transparent
-
-              pointer-events-none
-
-            "
-
-
-          />
-
-
-
-
-
-
-
-          <div
-
-            className="
-              absolute
-              inset-3
-              rounded-[32px]
-              border
-              border-[#d4af37]/10
-              pointer-events-none
-            "
-
-          />
-
-
-
-
-
-
-
           <input
-
             type="hidden"
-
             name="_captcha"
-
             value="false"
-
           />
 
 
-
           <input
-
             type="hidden"
-
             name="_subject"
-
             value="Wedding RSVP - Hassan & Safa"
-
           />
-
 
 
           <input
-
             type="hidden"
-
             name="_template"
-
             value="table"
-
           />
-
-
 
 
 
@@ -400,15 +347,21 @@ export default function RSVP() {
 
             name="name"
 
-            type="text"
-
             placeholder="Full Name"
 
-
-            className="input-style"
+            className="
+              w-full
+              bg-black/40
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              outline-none
+              focus:border-[#d4af37]
+            "
 
           />
-
 
 
 
@@ -428,11 +381,19 @@ export default function RSVP() {
 
             placeholder="Number of Guests"
 
-
-            className="input-style"
+            className="
+              w-full
+              bg-black/40
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              outline-none
+              focus:border-[#d4af37]
+            "
 
           />
-
 
 
 
@@ -447,35 +408,31 @@ export default function RSVP() {
 
             name="attendance"
 
-
-            className="input-style bg-black"
-
+            className="
+              w-full
+              bg-black
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              outline-none
+              focus:border-[#d4af37]
+            "
 
           >
 
-
             <option value="">
-
               Will you attend?
-
             </option>
-
-
 
             <option value="Yes">
-
               Yes, I will attend
-
             </option>
-
-
 
             <option value="No">
-
               Sorry, I can't come
-
             </option>
-
 
 
           </select>
@@ -487,26 +444,25 @@ export default function RSVP() {
 
 
 
-
           <textarea
-
 
             name="message"
 
-
             placeholder="Message (optional)"
 
-
             className="
-
-              input-style
-
+              w-full
               h-32
-
+              bg-black/40
+              border
+              border-[#d4af37]/20
+              rounded-2xl
+              px-6
+              py-4
+              outline-none
               resize-none
-
+              focus:border-[#d4af37]
             "
-
 
           />
 
@@ -517,81 +473,44 @@ export default function RSVP() {
 
 
 
-
-
           <motion.button
-
 
             type="submit"
 
-
-
             whileHover={{
-
-              scale:1.05
-
+              scale:1.04
             }}
-
-
 
             whileTap={{
-
-              scale:.95
-
+              scale:.96
             }}
-
 
 
             className="
-
-              relative
-
               w-full
-
               py-5
-
               rounded-2xl
-
               bg-gradient-to-r
-
               from-[#8b6508]
-
               via-[#d4af37]
-
               to-[#f0d878]
-
               text-black
-
-              font-semibold
-
+              font-bold
               shadow-[0_15px_50px_rgba(212,175,55,.35)]
-
             "
-
-
 
           >
 
             Confirm Attendance ✦
 
-
           </motion.button>
-
-
-
 
 
 
         </motion.form>
 
 
-
-
-
-
       </div>
-
-
 
 
     </section>
